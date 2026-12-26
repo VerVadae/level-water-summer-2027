@@ -163,6 +163,10 @@ body:has(#jMail[open]){overflow:hidden}
 #partnerships .pilotNote{padding:22px;background:var(--navy);color:white;border-radius:14px}
 #partnerships .pilotNote strong{color:var(--yellow)}
 @media(max-width:760px){#partnerships .pilotGrid{grid-template-columns:1fr}}
+.swimPost{background:var(--navy);color:white;border-radius:16px;padding:20px;margin:15px 0;overflow-wrap:anywhere}
+#partnerships .swimPost h3{color:var(--yellow);font-size:26px}
+#partnerships .swimPost a:not([hidden]){display:block;color:var(--navy);background:var(--yellow);border-radius:22px;padding:10px 16px;margin:12px 0;text-decoration:none}
+.swimPost label{cursor:pointer}.swimPost small{display:block;line-height:1.5}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -329,12 +333,20 @@ body:has(#jMail[open]){overflow:hidden}
 <a href="#message-challenge">Preview the training email →</a>
 <details><summary>Read the opening call script</summary><p>Hi, it’s Aidan from Level Water. What’s the one session in your summer calendar that everyone turns up for?</p><p>We’re organising a 24-hour relay at Shepperton. Your members can take turns in the lake, get their training in together and help fund specialist swimming lessons for disabled children. Could we look at the date together and see if it suits your club?</p></details>
 </article>
-<article id="creator-pilot"><div class="section-label">02 / PROSPECTIVE CREATOR · NO AGREEMENT IN PLACE</div>
+<article id="creator-pilot"><div class="section-label">02 / CREATOR PARTNERSHIP CONCEPT</div>
 <h3>Every Ironman starts with a first swim.</h3>
-<p>I’d approach <a href="https://www.instagram.com/msellyphant/" target="_blank" rel="noopener noreferrer">@msellyphant</a>. Her experience as a primary teacher documenting her Ironman training gives us a question to explore together. What helps someone feel confident enough to take that first swim?</p>
-<p>I’d propose one training Reel with a Level Water swimming teacher, followed by a Story inviting viewers to start a squad or find one. Elly could tell the story in her own voice, whether or not she swims the relay.</p>
-<a href="#find-your-squad">Explore the solo swimmer route →</a>
-<details><summary>Read my draft approach to Elly</summary><p>Hi Elly,</p><p>I’d love to know what you’ve learnt about being a beginner again while training for your Ironman. Has anything surprised you as a teacher?</p><p>Would you fancy joining one of Level Water’s swimming teachers poolside to compare notes? We could make a short Reel about those first moments of confidence in the water, then invite your community to help fund specialist swimming lessons for disabled children through our summer relay.</p><p>If that sounds like your kind of challenge, could we chat about ideas, availability and your rates?</p><p>Aidan</p></details>
+<p>I’d invite <a href="https://www.instagram.com/msellyphant/" target="_blank" rel="noopener noreferrer">@msellyphant</a> to captain a squad at Shepperton’s 24-hour relay as part of her Ironman training. She’d get her open-water miles in, take turns with her teammates and give her followers a chance to swim alongside her.</p>
+<p>I’d give Elly a trackable sign-up link for her training diary. Followers could join her squad, start their own or find a team with space. Once her squad fills, the other two routes stay open while the event has places.</p>
+<details id="follower-demo"><summary>Preview the follower sign-up experience</summary>
+<div class="swimPost"><small>ILLUSTRATIVE STORY · SAMPLE COPY</small><h3>From following my training to swimming with me?</h3>
+<p>I’m taking my Ironman training to Shepperton for a 24-hour relay. Let’s get our miles in together and help fund swimming lessons for disabled children. Who’s in?</p>
+<label><input type="checkbox" id="squad-capacity"> Simulate a full squad</label>
+<div aria-live="polite"><a href="#message-invite" id="creator-join">Join Elly’s squad →</a><p id="creator-full" hidden>Elly’s squad is full. You can still join her at the lake.</p></div>
+<a href="#message-code">Start your own squad →</a>
+<a href="#find-your-squad">Find a squad →</a>
+<small>Demo links open campaign examples. No registrations are taken.</small></div>
+<p>I’d track confirmed swimmers and new teams from Elly’s link, keeping her squad separate from teams her followers create. I’d count each swimmer once and report the community’s combined fundraising after the relay.</p></details>
+<details><summary>Read the example invitation to Elly</summary><p>Hi Elly,</p><p>Fancy putting a 24-hour relay on your Ironman training calendar? Before you ask, you get to take turns!</p><p>We’d love you to captain a squad at Shepperton and invite your followers to join you. You’d get your miles in with some new training mates and help fund specialist swimming lessons for disabled children along the way.</p><p>As a teacher training for your first Ironman, you’ve got a lovely story to tell about what it feels like to learn something new. Would you be up for inviting your followers to sign up through your training diary? They could even bring their own squads and see how much you can raise together.</p><p>If the date and swim shifts fit your training plan, I’d love to chat about the details and your rates.</p><p>Aidan</p></details>
 </article></div>
 <div class="pilotNote"><strong>What would earn a second round?</strong>
 <p>Before spending, I’d check audience location, fees, content permissions and event capacity. I’d agree a maximum cost per extra swimmer with the Fundraising Director, based on expected entry income and fundraising less delivery costs.</p>
@@ -712,5 +724,24 @@ display(0);window.addEventListener('hashchange',follow);follow();
   }
   for (const id of ['swimmers','amount']) get(id).addEventListener('input',updateSquad);
   updateSquad();
+})();
+</script><script>
+(()=>{
+ const toggle=document.getElementById('squad-capacity'),join=document.getElementById('creator-join');
+ function capacity(){join.hidden=toggle.checked;document.getElementById('creator-full').hidden=!toggle.checked}
+ toggle.onchange=capacity;capacity();
+ const inputs=document.querySelector('#jTeam').elements;
+ let saved;
+ join.addEventListener('click',()=>{
+ const fields=['captain','squad','count','places','closed'];
+ saved=fields.map(k=>k==='closed'?inputs[k].checked:inputs[k].value);
+ inputs.captain.value='Elly';inputs.squad.value='Sunrise Squad';inputs.count.value='5';inputs.places.value='8';inputs.closed.checked=false;
+ function restore(){
+ if(!saved)return;
+ fields.forEach((k,i)=>{if(k==='closed')inputs[k].checked=saved[i];else inputs[k].value=saved[i]});
+ saved=null;document.querySelector('#queue input').dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ document.querySelector('#jMail').addEventListener('close',restore,{once:true});
+ });
 })();
 </script></body></html>
