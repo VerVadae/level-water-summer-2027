@@ -369,7 +369,7 @@ const by=id=>document.getElementById('j'+id);
 const letters={
 progress:['Your live squad update'],report:['Your post-event impact report'],
 code:['Your squad starts here','Name it. Claim it. Rally your crew.','Hi Aidan, your Shepperton captain code is WAVE27. Use it when you register to start your relay team.','All you need today is a team name and your own entry. Once you’re in, we’ll send you a link for the group chat. Who’s up for midnight?','Start my team','kit'],
-resume:['Still choosing a team name?','You bring the code. Your squad brings the puns.','Hi Aidan, give everyone in the group chat one shot at naming the team. Our entry? A Stroke of Genius.','Pick your favourite and use WAVE27 to finish your entry. Then everyone can join using your team link.','Resume my entry','kit'],
+resume:['Still choosing a team name?','You got the squad together. Let them help with the name.','Give everyone a chance to pitch their best team name and put it to a vote.</p><p>Our nomination? <strong>A Stroke of Genius.</strong>','Ready to make it official?','Complete my registration','kit'],
 share:['Who’s on your midnight shift?','The first name on the team sheet is yours.','Hi Aidan, welcome to the Dawn Dippers! Your team is ready for company.','Your team page is ready. Check the squad name and see where new swimmers can confirm their own places.','View my squad page','invite'],
 room:['Room for one more?','Meet a swimmer looking for a team.','Hi Aidan, you said you’d like a few more Dawn Dippers. If the group chat has gone quiet, we can help.','Tell us how many places you want to fill and which shifts are open. We’ll suggest a swimmer who fits and only introduce you if you both agree. If your team is ready, mark it complete.','Explore squad matching','find-your-squad'],
 fund:['Your squad is ready. What could you raise?','Your finish line could be their first splash.','Hi Aidan, the Dawn Dippers are ready for the lake. Now pick a fundraising goal together.','Four swimmers raising £150 each could help fund 40 one-to-one lessons for disabled children, at £15 a lesson. Try your own numbers before you share your goal.','Try our squad calculator','impact'],
@@ -386,7 +386,7 @@ reunion:['Time to get the team back together?','One message to the old group cha
 };
 const extra={
  code:'Your Shepperton code is inside. Who’s up for midnight?',
- resume:'Give the group chat a challenge. Best team name wins.',
+ resume:'A little creative input from the group chat might help.',
  share:'Your team page is ready for its first swimmer.',
  room:'One spare shift could be someone else’s first relay.',
  fund:'See how many lessons your team could help fund.',
@@ -531,7 +531,7 @@ function decorate(id){
  const band=letter.querySelector('.jBand');
  if(band)band.textContent='LEVEL WATER   /   '+label.toUpperCase();
  const tags={
- resume:'01  ·  Enter your code     /     02  ·  Name your team',
+
  share:'Your team page is ready',
  room:'Tell us which shifts need covering',
  fund:'4 swimmers   ×   £150   =   40 possible lessons',
