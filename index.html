@@ -167,6 +167,38 @@ body:has(#jMail[open]){overflow:hidden}
 #partnerships .swimPost h3{color:var(--yellow);font-size:26px}
 #partnerships .swimPost a:not([hidden]){display:block;color:var(--navy);background:var(--yellow);border-radius:22px;padding:10px 16px;margin:12px 0;text-decoration:none}
 .swimPost label{cursor:pointer}.swimPost small{display:block;line-height:1.5}
+#economics{scroll-margin-top:72px}
+#modelBox{padding:clamp(16px,3vw,32px);background:var(--navy);color:white;border-radius:18px;margin:24px 0}
+#economics button{cursor:pointer;border:1px solid var(--teal);color:var(--navy);font:bold 14px Arial;border-radius:30px;padding:12px 17px;background:white}
+#modelTabs{display:flex;flex-wrap:wrap;gap:8px}#modelTabs [aria-pressed=true]{background:var(--yellow);border-color:var(--yellow)}
+#modelTabs button:focus-visible{outline:3px solid white}
+#caseNote,#barNote{font-size:14px}
+#numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;font-size:15px}
+#numbers b{display:block;color:var(--yellow);font:900 clamp(23px,3.1vw,37px) Arial;letter-spacing:-1px;overflow-wrap:anywhere}
+.splitBar{background:#45666a;height:13px;display:flex;border-radius:10px;overflow:hidden;margin:24px 0 10px}
+.splitBar div:nth-child(1){background:white}.splitBar div:nth-child(2){background:#62d2c3}.splitBar div:last-child{background:var(--yellow)}
+#waInputs,.waReport{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+#waInputs label{font:bold 14px/1.5 Arial}
+#waInputs input{width:100%;margin:8px 0 0;accent-color:var(--teal);display:block}
+#waInputs output{float:right;color:var(--teal)}
+.waReport{grid-template-columns:1fr 1fr;align-items:start;margin:26px 0}
+.waReport>div{padding:22px;border-radius:16px;border:1px solid var(--line)}
+.waReport>div+div{background:var(--cream)}
+.waReport h3{font-size:22px;line-height:1.1;margin:0 0 14px}
+#waBars>div{margin-top:12px}
+#waBars b{float:right}
+#waBars span{background:#e2edeb;display:block;height:8px;border-radius:8px;margin-top:3px;overflow:hidden;clear:both}
+#waBars i{display:block;height:100%;background:var(--teal)}
+#waBridge div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #c9d5d3}
+#waBridge b{white-space:nowrap}#waVerdict{font-size:15px}
+#economics details{border-top:1px solid var(--line);padding:16px 0}
+#economics summary{font-weight:bold;color:var(--teal);cursor:pointer}
+#waRows fieldset{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0;gap:10px;min-width:0;border:1px solid var(--line);border-radius:12px}
+#waRows label{min-width:0;font-size:14px}#waRows legend{font-weight:bold}
+#waRows input{display:block;font:16px Arial;width:100%;min-width:0;padding:7px;border:1px solid var(--teal);border-radius:6px}
+#waRows input:invalid{border-color:var(--pink)}
+@media(max-width:860px){#numbers,#waInputs,#waRows fieldset{grid-template-columns:1fr 1fr}.waReport{grid-template-columns:1fr}}
+@media(max-width:540px){#waInputs{grid-template-columns:1fr}#modelTabs button{font-size:12px;padding:11px 9px}.waReport>div{padding:15px}#numbers{font-size:13px}}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -221,7 +253,7 @@ body:has(#jMail[open]){overflow:hidden}
 .solo-note{color:#c4e6df;font-size:14px}
 @media(max-width:760px){.solo-layout{grid-template-columns:1fr}}
 </style></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="wordmark" href="#top">MAKE<span>WAVES.</span></a><nav aria-label="Main navigation"><a href="#strategy">Strategy</a><a href="#creative">Creative</a><a href="#activation">Activation</a><a href="#journeys">CRM</a><a href="#measurement">Measurement</a></nav><span class="author">Aidan McGillan · Campaign proposal</span></header>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="wordmark" href="#top">MAKE<span>WAVES.</span></a><nav aria-label="Main navigation"><a href="#strategy">Strategy</a><a href="#creative">Creative</a><a href="#activation">Activation</a><a href="#journeys">CRM</a><a href="#economics">Forecast</a><a href="#measurement">Measurement</a></nav><span class="author">Aidan McGillan · Campaign proposal</span></header>
 <main id="main"><section class="hero" id="top"><div class="hero-copy"><p class="eyebrow">LEVEL WATER<span class="campaign-context">SUMMER 2027 · INTEGRATED MARKETING &amp; GROWTH STRATEGY</span></p><h1>Dive in.<br><em>Make waves.</em></h1><p class="strap">This summer, your swim could make all the difference.</p><a class="btn" href="#strategy">Explore the campaign <span aria-hidden="true">↗</span></a></div><div class="hero-photo photo adventure" role="img" aria-label="Illustrative outdoor swimming scene"></div><div class="hero-curve" aria-hidden="true"></div></section>
 <section class="overview wrap" id="strategy"><div class="section-label">THE CHALLENGE</div><div class="overview-grid"><div><h2>500 more swimmers.<br>One shared purpose.</h2><p class="lead">Double completed registrations for one summer event, from 500 to 1,000 swimmers. Using Shepperton’s Wild Swim Relay as an example, I’d help teams raise more while keeping the experience enjoyable from sign-up to finish.</p></div><div class="numbers"><div><span>500</span><small>Starting point</small></div><b aria-hidden="true">→</b><div><span>1,000</span><small>Target swimmers</small></div><div class="progress"><span></span></div><small>+500 registrations · 100% growth<br>Illustrative target from the application brief</small></div></div><div class="growth-plan"><div class="section-label">THE OPPORTUNITY</div>
 <div class="growth-steps">
@@ -701,7 +733,95 @@ display(0);window.addEventListener('hashchange',follow);follow();
 </script>
 <section class="email-section" id="email"><div class="wrap email-grid"><div><div class="section-label">EXAMPLE EXECUTION</div><h2>From interest<br>to action.</h2><p class="lead">A promotional email designed for a prospective team captain, with a single clear action. Follow-up messaging would depend on the actual consent and registration status.</p><div class="email-controls" role="group" aria-label="Email preview width"><button class="switch active" data-width="desktop" aria-pressed="true">Desktop</button><button class="switch" data-width="mobile" aria-pressed="false">Mobile</button></div><a class="btn secondary" href="emails/summer-campaign.html?v=faces2" target="_blank" rel="noopener">Open full email preview ↗</a><p class="fine">Illustrative email — no messages sent and no live data collected.</p></div><div class="email-device" id="email-device"><iframe src="emails/summer-campaign.html?v=faces2" title="Example promotional HTML email" loading="lazy"></iframe></div></div></section>
 <section class="wrap tech"><div class="section-label">TECHNOLOGY & INTEGRATION</div><h2>Connect the existing journey.</h2><p class="lead">I would work with the existing technology rather than introduce new platforms without a demonstrated need.</p><div class="journey"><article><small>DISCOVERY</small><h3>Meta / Google / partners</h3><p>Consistent UTM naming and campaign IDs</p></article><span>→</span><article><small>INTEREST</small><h3>Squarespace / campaign pages</h3><p>GTM + GA4 and consent-aware event tracking</p></article><span>→</span><article><small>CONVERSION</small><h3>Njuko</h3><p>Validate registration and cross-domain attribution</p></article><span>→</span><article><small>ACTIVATION</small><h3>Existing CRM</h3><p>Confirm platform and status integrations first</p></article></div><div class="callout"><strong>Example lifecycle:</strong> Captain code requested → code delivered → registration completed → team creation → teammate invitations → team registration complete → fundraising support. Review existing journeys, deduplicate records and use permitted communications rather than duplicating automations.</div></section>
-<section class="measure" id="measurement"><div class="wrap"><div class="section-label">TEST, MEASURE, OPTIMISE</div><h2>Measure what matters.</h2><div class="measure-grid"><div><h3>First experiment: creative positioning</h3><p>Run an A/B/n test of adventure, impact and community with the same event, offer, registration CTA, comparable assignment and landing journey. Set the sample size and duration from baseline data; avoid declaring winners prematurely.</p><p><strong>Hypothesis:</strong> different motivations will produce different rates of completed registrations. Rank primarily by conversion and cost, not engagement alone.</p></div><div><h3>Success measures</h3><ul><li><strong>Primary:</strong> 500 incremental completed swimmer registrations, and cost per incremental registration.</li><li><strong>Funnel:</strong> landing-to-lead, lead-to-captain, team completion and average team size.</li><li><strong>Commercial:</strong> ticket revenue, net contribution and fundraising achieved.</li><li><strong>Guardrails:</strong> capacity, consent, accessibility and participant experience.</li></ul></div></div><div class="callout"><strong>Before scaling:</strong> Confirm safe event capacity, baseline conversion, attribution accuracy and available budget with the team. Use a holdout or comparable baseline where feasible to estimate incremental registrations. No hypothetical budget or forecast is presented as actual performance.</div></div></section>
+<section class="wrap" id="economics" aria-labelledby="econTitle">
+<div class="section-label">COMMERCIAL FORECAST · INTERACTIVE EXAMPLE</div>
+<h2 id="econTitle">What would 500 more swimmers mean?</h2>
+<p class="lead">I’d first check how many places we can offer and how many people are likely to book anyway. Then I’d compare the extra income each channel could generate against what it costs.</p>
+<p><b>Illustrative plan for Shepperton.</b> The starting 500 and target of 1,000 come from the brief. The scenarios use sample data. Capacity, costs and marketing results need internal validation.</p>
+<div id="modelBox">
+<div id="modelTabs" role="group" aria-label="Scenario"><button type="button">Conservative</button><button type="button" aria-pressed="true">Working</button><button type="button">Ambitious</button></div>
+<p id="caseNote"></p>
+<div id="numbers" aria-live="polite"></div>
+<div class="splitBar" aria-hidden="true"><div></div><div></div><div></div></div>
+<div id="barNote"></div>
+</div>
+<form id="waInputs">
+<label>Venue capacity <output></output><input name="limit" type="range" min="500" max="1250" step="10" value="1000"></label>
+<label>Fundraising vs scenario <output></output><input name="yieldPct" type="range" min="0" max="150" step="5" value="100"></label>
+<label>Extra cost per swimmer <output></output><input name="extra" type="range" min="0" max="60" step="5" value="0"></label>
+<label>Shared expansion costs <output></output><input name="fixed" type="range" min="0" max="20000" step="500" value="0"></label>
+<label>Return target <output></output><input name="target" type="range" min="1" max="12" value="5"></label>
+<button type="reset">Reset assumptions</button>
+</form>
+<div class="waReport">
+<div><h3>Where would I invest?</h3><p>Estimated contribution per £1 of marketing, before shared costs. Each bar shows one acquisition channel.</p><div id="waBars"></div></div>
+<div><h3>What’s left for the charity?</h3><div id="waBridge"></div><p id="waVerdict"></p></div>
+</div>
+<details><summary>Adjust channel volumes, spend and fundraising</summary>
+<p>Each swimmer counts once. Enter expected new bookings and the bookings likely without this campaign for each audience. Adjust the channel spend separately. Higher spending alone doesn’t create new demand.</p>
+<div id="waRows"></div></details>
+<details><summary>How I’d validate the numbers</summary>
+<p>The <a href="https://wsr.levelwater.org/shepperton-2027/">2027 ticket ladder</a> runs from a £5 captain code to a £60 final ticket. My illustrative mix of 10%, 35%, 30%, 20% and 5% at £5, £20, £30, £45 and £60 yields £28.50 per booking. I’d update the mix as each sales window closes. New teams close on 15 May.</p>
+<p>Fundraising equals estimated extra swimmers × active share × net amount per active fundraiser. Gift Aid is excluded. The £150 fundraising aim is a target. The <a href="https://www.levelwater.org/stories/shepperton-2024-review">2024 event review</a> gives historical context, while the <a href="https://www.justgiving.com/campaign/shepp2026">2026 JustGiving page</a> separates donations from Gift Aid.</p>
+<p>Delivery starts at an assumed £35 per extra swimmer. I subtract shared costs before calculating the event return. A 5× result means £5 before marketing or £4 after spending £1. The <a href="https://find-and-update.company-information.service.gov.uk/company/08091814/filing-history">2025 accounts</a> report £27,237 in marketing expense across the charity. They do not give us an event advertising budget.</p>
+<p>When demand exceeds capacity I allocate places proportionally across sources. I’d test the baseline using holdouts and comparable booking windows, and reconcile confirmed swimmers by participant and event ID. A full venue may simply shift bookings between channels.</p>
+<p><a href="https://www.levelwater.org/stories/shepperton-wsr-2026">£15 per lesson</a> gives an illustrative equivalent if all the positive net contribution funded lessons. Actual allocation and delivery depend on programme capacity.</p>
+</details>
+</section>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id), form=$('waInputs'), tabs=[...$('modelTabs').children];
+let active=1;
+const inputs=[['Past swimmers',120,30,600,75,140],['Captain referrals',105,10,800,80,150],['Triathlon clubs',100,5,1200,75,140],['Paid social',90,10,2250,65,115],['Creator pilot',45,3,1050,70,125],['Corporate teams',40,2,1200,85,200]];
+const labels=['Bookings','Expected anyway','Spend (£)','Active (%)','£ per active'];
+const money=x=>x.toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0,minimumFractionDigits:0});
+const fmt=x=>x.toLocaleString('en-GB');
+const sum=a=>a.reduce((v,n)=>v+n,0);
+function build(){
+ $('waRows').innerHTML=inputs.map(([name,...values])=>'<fieldset><legend>'+name+'</legend>'+values.map((n,i)=>'<label>'+labels[i]+'<input required min="0" type="number" max="'+[5000,5000,100000,100,5000][i]+'" value="'+n+'"></label>').join('')+'</fieldset>').join('');
+}
+function seats(a,room){
+ if(sum(a)<=room)return a;
+ const quota=a.map(n=>room*n/sum(a)),base=quota.map(Math.floor);
+ const ranking=quota.map((v,i)=>({i,remainder:v-base[i]})).sort((a,b)=>b.remainder-a.remainder);
+ ranking.slice(0,room-sum(base)).forEach(({i})=>base[i]++);
+ return base;
+}
+function draw(){
+ const [limit,pct,extra,fixed,target]=[...form.querySelectorAll('input')].map(el=>+el.value);
+ [...form.querySelectorAll('output')].forEach((el,i)=>el.value=[fmt(limit),pct+'%',money(extra),money(fixed),target+'×'][i]);
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',active===i));
+ const [volume,yieldFactor]=[[.75,.8],[1,1],[1.2,1.15]][active];
+ $('caseNote').textContent='Demand at '+Math.round(100*volume)+'% of plan · Fundraising per active swimmer at '+Math.round(100*yieldFactor*pct)/100+'% of plan · Starting point 500';
+ if($('waRows').querySelector(':invalid')){
+ $('numbers').textContent='Check channel inputs.';
+ for(let id of ['waBridge','waVerdict','waBars','barNote'])$(id).textContent='';
+ document.querySelectorAll('#economics .splitBar div').forEach(n=>n.style.width='0%');return;}
+ const data=[...$('waRows').children].map(row=>[...row.querySelectorAll('input')].map(el=>+el.value));
+ const demand=data.map(r=>Math.round(r[0]*volume)),accepted=seats(demand,limit-500),baseline=seats(data.map(r=>r[1]),limit-500);
+ const lift=accepted.map((n,i)=>n-baseline[i]),n=sum(lift),t=500+sum(accepted),spend=sum(data.map(r=>r[2]));
+ const funds=data.map((r,i)=>lift[i]*r[3]/100*r[4]*yieldFactor*pct/100);
+ const delivery=n*(35+extra),ticket=n*28.5,pre=ticket+sum(funds)-delivery-fixed,net=pre-spend,ratio=spend?pre/spend:null;
+ const values=[[fmt(t),'Projected swimmers'],[fmt(n),'Estimated extra swimmers'],[money(net),'Net contribution'],[ratio===null?'—':ratio.toFixed(2)+'×','Return before spend']];
+ $('numbers').innerHTML=values.map(([v,l])=>'<div><b>'+v+'</b>'+l+'</div>').join('');
+ document.querySelectorAll('#economics .splitBar div').forEach((el,i)=>el.style.width=100*[500,Math.min(sum(baseline),sum(accepted)),Math.max(0,n)][i]/Math.max(1000,t)+'%');
+ $('barNote').textContent=fmt(sum(accepted))+' new bookings · '+fmt(sum(baseline))+' expected anyway · '+(t>=1000?'Goal reached':fmt(1000-t)+' short of goal')+' · '+fmt(sum(demand)-sum(accepted))+' above capacity';
+ const ret=data.map((r,i)=>r[2]?(funds[i]+lift[i]*(28.5-35-extra))/r[2]:null);
+ const max=Math.max(target,...ret);
+ $('waBars').innerHTML=ret.map((v,i)=>'<div><b>'+(v===null?'—':v.toFixed(2)+'×')+'</b>'+inputs[i][0]+'<span><i style="width:'+Math.max(0,100*v/max)+'%;background:var(--'+(v>=target?'teal':'pink')+')"></i></span><small>'+(v===null?'No spend':v>=target?'Meets hurdle':'Below hurdle')+' · '+lift[i]+' extra swimmers</small></div>').join('');
+ $('waBridge').innerHTML=[['Ticket income',money(ticket)],['Net fundraising',money(sum(funds))],['Delivery',money(-delivery)],['Expansion',money(-fixed)],['Marketing',money(-spend)],['Net contribution',money(net)],['Cost per extra swimmer',n>0?'£'+(spend/n).toFixed(2):'—'],['Lesson equivalents',fmt(Math.floor(Math.max(0,net)/15))]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+ const margin=pre-target*spend;
+ $('waVerdict').textContent=(!spend?'No marketing spend. The multiple is undefined.':money(Math.abs(margin))+(margin>=0?' above':' below')+' the '+target+'× hurdle.')+' '+(limit<1000?'Confirm additional safe capacity before buying more traffic.':t===limit?'At capacity. Prioritise fundraising or test another date.':n<=0?'No positive lift. Check the baseline before investing.':'Test the strongest channel against a holdout before expanding.');
+}
+tabs.forEach((b,i)=>b.onclick=()=>{active=i;draw()});
+form.oninput=draw;
+form.onreset=()=>{active=1;build();setTimeout(draw,0)};
+$('waRows').oninput=draw;
+build();draw();
+})();
+</script>
+<section class="measure" id="measurement"><div class="wrap"><div class="section-label">TEST, MEASURE, OPTIMISE</div><h2>Measure what matters.</h2><div class="measure-grid"><div><h3>First experiment: creative positioning</h3><p>Run an A/B/n test of adventure, impact and community with the same event, offer, registration CTA, comparable assignment and landing journey. Set the sample size and duration from baseline data; avoid declaring winners prematurely.</p><p><strong>Hypothesis:</strong> different motivations will produce different rates of completed registrations. Rank primarily by conversion and cost, not engagement alone.</p></div><div><h3>Success measures</h3><ul><li><strong>Primary:</strong> 500 additional completed registrations, with incremental lift measured separately, and cost per incremental registration.</li><li><strong>Funnel:</strong> landing-to-lead, lead-to-captain, team completion and average team size.</li><li><strong>Commercial:</strong> ticket revenue, net contribution and fundraising achieved.</li><li><strong>Guardrails:</strong> capacity, consent, accessibility and participant experience.</li></ul></div></div><div class="callout"><strong>Before scaling:</strong> Confirm safe event capacity, baseline conversion, attribution accuracy and available budget with the team. Use a holdout or comparable baseline where feasible to estimate incremental registrations. No hypothetical budget or forecast is presented as actual performance.</div></div></section>
 <section class="wrap sources"><h2>Research notes</h2><ul><li><a href="https://www.levelwater.org/24hr">Level Water — Wild Swim Relays</a></li><li><a href="https://wsr.levelwater.org/shepperton-2027/">Shepperton 2027 event campaign</a> (captain model and rebooking figure)</li><li><a href="https://www.facebook.com/ads/library/">Meta Ad Library</a> and <a href="https://adstransparency.google.com/">Google Ads Transparency Center</a> (advertisements observed December 2026)</li><li><a href="https://www.similarweb.com/website/levelwater.org/">Similarweb</a> (November 2026 estimate) and <a href="https://builtwith.com/levelwater.org">BuiltWith</a> (detected technology; configuration not verified)</li></ul></section></main>
 <footer><div class="wrap footer"><div><strong>Dive in. Make waves.</strong><p>Independent marketing application concept by Aidan McGillan. Not affiliated with or endorsed by Level Water. No live registrations, payments or tracking.</p></div><a href="#top">Back to top ↑</a></div></footer><script src="js/main.js" defer></script><script>
 (() => {
@@ -745,3 +865,4 @@ display(0);window.addEventListener('hashchange',follow);follow();
  });
 })();
 </script></body></html>
+
