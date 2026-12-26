@@ -17,6 +17,27 @@
 .squad-result a:focus-visible{outline-color:white}
 #impact .fine{font-size:14px}
 @media(max-width:800px){.squad-grid{grid-template-columns:1fr}}
+
+#journeys button,#journeys summary{font:700 15px/1.4 Arial;cursor:pointer}
+#journeys button{padding:11px 16px;border:1px solid var(--teal);background:white;color:var(--navy);border-radius:24px}
+#journeys button:hover{background:var(--cream)}
+#journeys button[aria-pressed=true]{background:var(--navy);color:white}
+#jRoles,#jOptions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.jGrid{display:grid;grid-template-columns:2fr 3fr;gap:5%;margin:26px 0;align-items:start}
+.jGrid>*{min-width:0}
+#jSteps{display:grid;gap:18px;position:relative}
+#jSteps:before{content:"";position:absolute;left:23px;height:100%;border-left:2px dashed var(--teal);z-index:0}
+#jSteps button{position:relative;text-align:left;white-space:pre-wrap;border-radius:12px}
+#jSteps button[aria-pressed=true]{color:var(--navy);background:var(--yellow);border-color:var(--navy)}
+.jPanel{background:var(--cream);padding:clamp(16px,3vw,36px);border-radius:22px}
+.jPaper{background:white;border-top:6px solid var(--teal);padding:24px;border-radius:12px;box-shadow:0 5px 18px #123b4110}
+.jPaper small{font-weight:bold;color:var(--muted);letter-spacing:1px}
+.jPaper h3{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:12px 0}
+.jPaper strong{color:var(--pink)}
+#journeys details{border-block:1px solid var(--line);padding:18px 0;margin-bottom:18px}
+#journeys summary,#journeys>a{color:var(--teal);font-weight:bold}
+#jPreview{scroll-margin-top:100px}
+@media(max-width:740px){.jGrid{grid-template-columns:1fr;gap:18px}#journeys button{font-size:14px;padding:10px 12px}#jSteps{gap:10px}}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -170,7 +191,73 @@
 <ol aria-label="Top five fundraising teams, illustrative standings"><li><div><span>The Midnight Dippers</span><strong>£6,240</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:100.00%"></i></div></li><li><div><span>Relay Good Friends</span><strong>£5,385</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:86.30%"></i></div></li><li><div><span>The Soggy Biscuits</span><strong>£4,695</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:75.24%"></i></div></li><li><div><span>Buoy Oh Buoy</span><strong>£3,870</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:62.02%"></i></div></li><li><div><span>The Dawn Patrol</span><strong>£3,210</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:51.44%"></i></div></li></ol>
 <a class="story-link" href="#impact">See what your squad could raise ↑</a>
 </div></section>
-<section class="wrap" id="activation"><div class="section-label">MULTICHANNEL ACTIVATION</div><h2>Meet swimmers where they are.</h2><p class="lead">Prioritise warm audiences and high-intent discovery first, then expand into new communities with measurable, incremental experiments.</p><div class="channels"><article><div class="channel-tag">01 / OWNED</div><h3>Email & CRM</h3><p>Re-engage past participants; nurture interested captains and remind incomplete teams to invite teammates, subject to consent and existing journeys.</p><strong>CTA: Rally your crew</strong></article><article><div class="channel-tag">02 / PAID</div><h3>Meta & Instagram</h3><p>Test three creative territories with comparable audiences; retarget eligible visitors and exclude completed registrants.</p><strong>CTA: Find your next adventure</strong></article><article><div class="channel-tag">03 / SEARCH</div><h3>Google Ad Grants & SEO</h3><p>Validate existing search conversion tracking; target relevant non-branded queries and improve event discovery pages.</p><strong>CTA: Explore summer swims</strong></article><article><div class="channel-tag">04 / ORGANIC</div><h3>Social & content</h3><p>Share relay footage, swimmer stories, training tips and accessible explanations. Test short-form content on appropriate channels, including TikTok if justified.</p><strong>CTA: Meet your next challenge</strong></article><article><div class="channel-tag">05 / PARTNERSHIPS</div><h3>Clubs & community</h3><p>Work with swimming and triathlon clubs, leisure centres, university societies and local outdoor groups. Supply ready-to-share assets and track partner links.</p><strong>CTA: Bring your club</strong></article><article><div class="channel-tag">06 / OUTREACH</div><h3>Captains & referrals</h3><p>Build on the existing captain kit; equip ambassadors with shareable invitations and prioritise outreach to unfinished teams.</p><strong>CTA: Get the team together</strong></article><article><div class="channel-tag">07 / EARNED</div><h3>PR & creators</h3><p>Pitch local event stories, inclusive swimming and authentic participant-led content; investigate relevant creator collaborations.</p><strong>CTA: Be part of the story</strong></article><article><div class="channel-tag">08 / B2B</div><h3>Corporate teams</h3><p>Reach employers via LinkedIn and direct partnerships with a shared team-building and fundraising proposition.</p><strong>CTA: Take the challenge together</strong></article></div></section>
+<section class="wrap" id="activation"><div class="section-label">MULTICHANNEL ACTIVATION</div><h2>Meet swimmers where they are.</h2><p class="lead">Prioritise warm audiences and high-intent discovery first, then expand into new communities with measurable, incremental experiments.</p><div class="channels"><article><div class="channel-tag">01 / OWNED</div><h3>Email & CRM</h3><p>Re-engage past participants; nurture interested captains and remind incomplete teams to invite teammates, subject to consent and existing journeys.</p><strong><a href="#journeys">Explore five CRM journeys ↓</a></strong></article><article><div class="channel-tag">02 / PAID</div><h3>Meta & Instagram</h3><p>Test three creative territories with comparable audiences; retarget eligible visitors and exclude completed registrants.</p><strong>CTA: Find your next adventure</strong></article><article><div class="channel-tag">03 / SEARCH</div><h3>Google Ad Grants & SEO</h3><p>Validate existing search conversion tracking; target relevant non-branded queries and improve event discovery pages.</p><strong>CTA: Explore summer swims</strong></article><article><div class="channel-tag">04 / ORGANIC</div><h3>Social & content</h3><p>Share relay footage, swimmer stories, training tips and accessible explanations. Test short-form content on appropriate channels, including TikTok if justified.</p><strong>CTA: Meet your next challenge</strong></article><article><div class="channel-tag">05 / PARTNERSHIPS</div><h3>Clubs & community</h3><p>Work with swimming and triathlon clubs, leisure centres, university societies and local outdoor groups. Supply ready-to-share assets and track partner links.</p><strong>CTA: Bring your club</strong></article><article><div class="channel-tag">06 / OUTREACH</div><h3>Captains & referrals</h3><p>Build on the existing captain kit; equip ambassadors with shareable invitations and prioritise outreach to unfinished teams.</p><strong>CTA: Get the team together</strong></article><article><div class="channel-tag">07 / EARNED</div><h3>PR & creators</h3><p>Pitch local event stories, inclusive swimming and authentic participant-led content; investigate relevant creator collaborations.</p><strong>CTA: Be part of the story</strong></article><article><div class="channel-tag">08 / B2B</div><h3>Corporate teams</h3><p>Reach employers via LinkedIn and direct partnerships with a shared team-building and fundraising proposition.</p><strong>CTA: Take the challenge together</strong></article></div></section>
+<section class="wrap" id="journeys" aria-labelledby="journey-heading">
+<div class="section-label">CRM · INTERACTIVE DEMO</div>
+<h2 id="journey-heading">Every swimmer has a different starting point.</h2>
+<p class="lead">Choose a swimmer, then try a different outcome to see how the next message changes. All names and timings are illustrative. Nothing is sent or saved.</p>
+<div id="jRoles" role="group" aria-label="Swimmer journey"></div>
+<div class="jGrid">
+<div><p id="jGoal"></p><div id="jSteps" role="group" aria-label="Message timeline"></div></div>
+<div class="jPanel"><div id="jPreview" aria-live="polite"></div>
+<div id="jOptions" role="group" aria-label="Try an outcome"></div></div>
+</div>
+<details><summary>Behind the automation</summary><p id="jLogic"></p>
+<p><b>One active journey per event.</b> A confirmed role takes priority over previous participation or training interests. Check consent, channel preferences, team availability and booking status again before each send. Cancel queued reminders on conversion, withdrawal or opt-out. Keep essential booking updates separate.</p>
+<p><b>Limit follow-ups.</b> Allow one promotional email per 48 hours across journeys. Skip stale reminders. Re-enter matching only when requested, and only offer a new squad. Use team IDs to count each confirmed swimmer once.</p>
+<p><b>After registration.</b> Help swimmers set up fundraising if needed, celebrate their first donation and share event preparation. After the swim, report confirmed results and invite eligible swimmers back next season.</p></details>
+<a href="#email">See the full captain email on desktop or mobile ↓</a>
+</section>
+<script>
+(()=>{
+const by=id=>document.getElementById('j'+id);
+const routes=[
+['Captain','Help a captain fill the places they actually want to fill.','Confirmed swimmers per captain at day 14','Check code redemption before reminding. Stop recruitment when the captain marks the team complete, even below eight swimmers.',[
+['Code requested','Your squad starts here','Hi Aidan, your captain code is ready. Pick a team name and confirm your place first. You can sort the midnight shift later.','Start your team',{'Code still unused':1,'Team created':2}],
+['48 hours · still pending','Still choosing a team name?','You can get started before everyone says yes. Use your code to finish setting up your squad.','Resume registration',{'Team created':2,'No response':'Pause until the captain takes another step.'}],
+['Team created','Who’s on your midnight shift?','Your squad link is ready. Try this in the group chat. “I’ve signed up for a relay under the stars. Who’s taking sunrise?”','Copy my invite',{'Places open after 72h':3,'Team complete':'Stop invitations. Start team fundraising.'}],
+['72 hours · places open','Room for one more?','If your friends are still deciding, we can introduce you to a swimmer looking for a squad. Tell us how many places you want to fill.','Request a match',{'Help requested':'Wait for a compatible swimmer. Check both sides agree before introducing them.','Squad ready':'End recruitment and share the fundraising kit.'}]]],
+['Squad member','Help an invited friend claim the right place.','Confirmed joins per unique invitation link visitor','The captain shares the invitation personally. Send recovery email only after the swimmer provides their own address and opts in. Check that the squad still has room.',[
+['Captain shares · personal invite','Aidan’s diving in. Are you in?','I’m getting a squad together for a summer relay at Shepperton. Fancy swimming a shift with me? Follow my link to see the team.','Join Aidan’s squad',{'Checkout paused':1,'Place confirmed':2,'Team full':'2/0'}],
+['48 hours · opted in','Still up for a swim with Aidan?','You started joining Aidan’s squad. Check the available places and finish your entry when you’re ready.','Continue my entry',{'Place confirmed':2,'Team full':'2/0','No response':'End recovery. Do not send another reminder.'}],
+['Booking confirmed','You’re in the squad!','Hi Sam, Aidan will see you on the team list. Next up, choose a fundraising goal you can share with friends.','Set up my page',{'Page created':'Skip setup reminders. Celebrate the first donation.'}]]],
+['Solo swimmer','Find a team that fits the swimmer’s pace and personality.','Confirmed joins per swimmer offered a match','Use the swimmer’s stated preferences. Never share contact details before mutual acceptance. Exclude declined squads from future suggestions.',[
+['Matching requested','Sunrise or midnight?','Tell us your usual pace, your favourite shift and the snack you’d bring to the lake. We’ll look for a squad with room for you.','Set my preferences',{'Match available':1,'No match after 7 days':2}],
+['New match available','Meet the Dawn Dippers','They love a steady pace and early starts. Interested? We’ll check with the captain before introducing you.','Review this squad',{'Both accept':'1/0','Decline and retry':0,'Stop matching':'Remove from the matching pool.'}],
+['7 days · still looking','Fancy starting a squad together?','We haven’t found a fit yet. You can keep looking or take the lead and invite other solo swimmers.','Explore captain options',{'Requests captain code':'0/0','Keep looking':'Wait for a new match. Do not repeat the same offer.'}]]],
+['Endurance athlete','Turn a training goal into a relay plan.','Confirmed registrations per opted-in challenge enquiry','Use declared training interest. Hand off to one participation journey as soon as the swimmer chooses a role.',[
+['Challenge guide requested','How would you split 24 hours?','Build a relay around your training friends. Take turns in the water and plan the shifts you’d most like to swim together.','Explore the relay',{'Still considering':1,'Requests captain code':'0/0','Requests matching':'2/0'}],
+['3 days · no role chosen','Make your training mean more','Bring your club or find a squad that shares your pace. Every shift can help fund swimming lessons for disabled children.','Choose my route',{'Requests captain code':'0/0','Requests matching':'2/0','No response':'Pause until the swimmer chooses a route.'}]]],
+['Returning swimmer','Reconnect last summer’s swimmers with this year’s event.','Returning confirmed swimmers per eligible previous swimmer','Exclude existing bookings before launch. Use the previous role only to personalise the invitation. Compare rebooking with an eligible holdout group.',[
+['Entries open','Remember sunrise at the lake?','Last summer you took a turn in the water. Who would you like beside you this year? Come back with old friends or meet a new squad.','Explore this summer',{'Previous captain':1,'Requests matching':'2/0','Already booked':'Suppress acquisition. Continue event preparation.'}],
+['5 days · former captain','Time to get the team back together?','You brought a squad together last summer. Start a fresh team and share your new link with anyone who wants another swim.','Request a captain code',{'Code requested':'0/0','Friend sends invite':'1/0','No response':'End the reunion series.'}]]]
+];
+let r=0,s=0;
+function buttons(id,labels,current,choose){
+ const box=by(id);box.replaceChildren();
+ labels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;
+ if(current!==null)b.setAttribute('aria-pressed',String(i===current));
+ b.onclick=()=>choose(i);box.append(b)})
+}
+function show(role,step,focus){
+ r=role;s=step;
+ const [name,goal,kpi,logic,steps]=routes[r],end=typeof s==='string';
+ buttons('Roles',routes.map(a=>a[0]),r,i=>show(i,0,'Roles'));
+ by('Goal').textContent=goal;
+ buttons('Steps',steps.map((a,i)=>'0'+(i+1)+'   '+a[0]),s,i=>show(r,i,'Steps'));
+ const [when,subject,copy,cta,next]=end?['Exit or handover','What happens next',s,'',{'Replay journey':0}]:steps[s];
+ by('Preview').innerHTML='<div class="section-label">'+name+' · '+when+'</div><div class="jPaper"><small>'+(end?'JOURNEY STATUS':r===1&&s===0?'SHARED MESSAGE':'EMAIL PREVIEW')+'</small><h3>'+subject+'</h3><p>'+copy+'</p>'+(cta?'<strong>'+cta+'</strong>':'')+'</div><p><b>Measure</b> · '+kpi+'</p><b>'+(end?'Explore again':'What happens next?')+'</b>';
+ by('Logic').textContent=logic;
+ buttons('Options',Object.keys(next),null,i=>{
+ const v=Object.values(next)[i];
+ if(typeof v==='string'&&/^\d\/\d$/.test(v))show(+v[0],+v[2],'Preview');else show(r,v,'Preview')
+ });
+ if(focus==='Preview'){by('Preview').tabIndex=-1;by('Preview').focus()}
+ else if(focus)by(focus).children[focus==='Roles'?r:s].focus()
+}
+show(0,0)
+})();
+</script>
 <section class="email-section" id="email"><div class="wrap email-grid"><div><div class="section-label">EXAMPLE EXECUTION</div><h2>From interest<br>to action.</h2><p class="lead">A promotional email designed for a prospective team captain, with a single clear action. Follow-up messaging would depend on the actual consent and registration status.</p><div class="email-controls" role="group" aria-label="Email preview width"><button class="switch active" data-width="desktop" aria-pressed="true">Desktop</button><button class="switch" data-width="mobile" aria-pressed="false">Mobile</button></div><a class="btn secondary" href="emails/summer-campaign.html" target="_blank" rel="noopener">Open full email preview ↗</a><p class="fine">Illustrative email — no messages sent and no live data collected.</p></div><div class="email-device" id="email-device"><iframe src="emails/summer-campaign.html" title="Example promotional HTML email" loading="lazy"></iframe></div></div></section>
 <section class="wrap tech"><div class="section-label">TECHNOLOGY & INTEGRATION</div><h2>Connect the existing journey.</h2><p class="lead">I would work with the existing technology rather than introduce new platforms without a demonstrated need.</p><div class="journey"><article><small>DISCOVERY</small><h3>Meta / Google / partners</h3><p>Consistent UTM naming and campaign IDs</p></article><span>→</span><article><small>INTEREST</small><h3>Squarespace / campaign pages</h3><p>GTM + GA4 and consent-aware event tracking</p></article><span>→</span><article><small>CONVERSION</small><h3>Njuko</h3><p>Validate registration and cross-domain attribution</p></article><span>→</span><article><small>ACTIVATION</small><h3>Existing CRM</h3><p>Confirm platform and status integrations first</p></article></div><div class="callout"><strong>Example lifecycle:</strong> Captain code requested → code delivered → registration completed → team creation → teammate invitations → team registration complete → fundraising support. Review existing journeys, deduplicate records and use permitted communications rather than duplicating automations.</div></section>
 <section class="measure" id="measurement"><div class="wrap"><div class="section-label">TEST, MEASURE, OPTIMISE</div><h2>Measure what matters.</h2><div class="measure-grid"><div><h3>First experiment: creative positioning</h3><p>Run an A/B/n test of adventure, impact and community with the same event, offer, registration CTA, comparable assignment and landing journey. Set the sample size and duration from baseline data; avoid declaring winners prematurely.</p><p><strong>Hypothesis:</strong> different motivations will produce different rates of completed registrations. Rank primarily by conversion and cost, not engagement alone.</p></div><div><h3>Success measures</h3><ul><li><strong>Primary:</strong> 500 incremental completed swimmer registrations, and cost per incremental registration.</li><li><strong>Funnel:</strong> landing-to-lead, lead-to-captain, team completion and average team size.</li><li><strong>Commercial:</strong> ticket revenue, net contribution and fundraising achieved.</li><li><strong>Guardrails:</strong> capacity, consent, accessibility and participant experience.</li></ul></div></div><div class="callout"><strong>Before scaling:</strong> Confirm safe event capacity, baseline conversion, attribution accuracy and available budget with the team. Use a holdout or comparable baseline where feasible to estimate incremental registrations. No hypothetical budget or forecast is presented as actual performance.</div></div></section>
