@@ -368,8 +368,8 @@ body:has(#jMail[open]){overflow:hidden}
 const by=id=>document.getElementById('j'+id);
 const letters={
 progress:['Your live squad update'],report:['Your post-event impact report'],
-code:['Your squad starts here','Name it. Claim it. Rally your crew.','Hi Aidan, your Shepperton captain code is WAVE27. Use it when you register to start your relay team.','All you need today is a team name and your own entry. Once you’re in, we’ll send you a link for the group chat. The midnight shift can wait.','Start my team','kit'],
-resume:['Still choosing a team name?','Save the debate for the group chat.','Hi Aidan, you asked for a captain code a couple of days ago. Still waiting for six friends to agree on a name? You can enter while they debate it.','Return to your entry and use WAVE27. Once you’ve registered, your friends can join individually using your team link.','Resume my entry','kit'],
+code:['Your squad starts here','Name it. Claim it. Rally your crew.','Hi Aidan, your Shepperton captain code is WAVE27. Use it when you register to start your relay team.','All you need today is a team name and your own entry. Once you’re in, we’ll send you a link for the group chat. Who’s up for midnight?','Start my team','kit'],
+resume:['Still choosing a team name?','You bring the code. Your squad brings the puns.','Hi Aidan, give everyone in the group chat one shot at naming the team. Our entry? A Stroke of Genius.','Pick your favourite and use WAVE27 to finish your entry. Then everyone can join using your team link.','Resume my entry','kit'],
 share:['Who’s on your midnight shift?','The first name on the team sheet is yours.','Hi Aidan, welcome to the Dawn Dippers! Your team is ready for company.','Your team page is ready. Check the squad name and see where new swimmers can confirm their own places.','View my squad page','invite'],
 room:['Room for one more?','Meet a swimmer looking for a team.','Hi Aidan, you said you’d like a few more Dawn Dippers. If the group chat has gone quiet, we can help.','Tell us how many places you want to fill and which shifts are open. We’ll suggest a swimmer who fits and only introduce you if you both agree. If your team is ready, mark it complete.','Explore squad matching','find-your-squad'],
 fund:['Your squad is ready. What could you raise?','Your finish line could be their first splash.','Hi Aidan, the Dawn Dippers are ready for the lake. Now pick a fundraising goal together.','Four swimmers raising £150 each could help fund 40 one-to-one lessons for disabled children, at £15 a lesson. Try your own numbers before you share your goal.','Try our squad calculator','impact'],
@@ -385,8 +385,8 @@ return:['Remember sunrise at the lake?','Fancy doing it all again?','Hi Sam, las
 reunion:['Time to get the team back together?','One message to the old group chat.','Hi Aidan, you got everyone to the start line last summer. Who’s keen to go again?','Request a fresh captain code for this year’s relay. Everyone can choose whether to return on your new squad page.','Explore the captain route','captain']
 };
 const extra={
- code:'Your Shepperton code is inside. The midnight shift can wait.',
- resume:'The team name can wait. Your captain code is inside.',
+ code:'Your Shepperton code is inside. Who’s up for midnight?',
+ resume:'Give the group chat a challenge. Best team name wins.',
  share:'Your team page is ready for its first swimmer.',
  room:'One spare shift could be someone else’s first relay.',
  fund:'See how many lessons your team could help fund.',
@@ -492,7 +492,7 @@ function campaignCreative(id,action){
  <div class="relayArt"><div class="relaySpread"><div><div class="stamp">Shepperton · 2027</div><h3>Name it. Claim it. Rally your crew.</h3></div>${photo}</div>
  <div class="jBody">Hi ${captain},<p>Your Shepperton captain code is ready.</p>
  <div class="relayCode"><span class="stamp">Your captain code</span><strong>WAVE27</strong></div>
- <p>Use your code to register yourself and name your squad. We’ll set up your team page. You can debate the midnight shift later.</p>${action}</div></div>`;
+ <p>Use your code to register yourself and name your squad. We’ll set up your team page. Then it’s time to pick your shifts. Who’s up for midnight?</p>${action}</div></div>`;
  if(id==='found')return meta+`<div class="relayArt">${photo}<div class="relayMeet"><div class="stamp">Squad finder · Suggested match</div>
  <h3>Meet the<br>${squad}.</h3>Shepperton · Captain ${captain}
  <div class="relayMatch"><div><span>Swim pace</span><strong>Steady</strong></div><div><span>Preferred shift</span><strong>Sunrise</strong></div></div></div>
