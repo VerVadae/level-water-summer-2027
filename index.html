@@ -75,6 +75,16 @@ body:has(#jMail[open]){overflow:hidden}
 .jTools button:last-child{margin-left:0}
 .jAction{text-decoration:none}
 @media(max-width:740px){.jArm .jFork{display:grid;gap:8px}.jArm .jArm:before{display:none}.jArm .jArm{padding:4px 0}.jArm .jArm .jLabel{border:1px solid var(--teal)}.jArm .jFork{border:1px dashed var(--teal);padding:3px;border-radius:10px}.jTools button{padding:9px 7px}}
+
+.adphoto.photo.community{background-position:right 23%}
+#jTeam{padding:12px 5%;font-size:14px}
+.sInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.sInputs input{width:100%;border:1px solid var(--teal);border-radius:5px;padding:7px;font-size:16px}
+.sInputs label{min-width:0}
+#jTeam label{margin-right:6px}
+#jTeam details{margin:4px 0;padding:6px 0}
+#jRule{font-weight:bold;margin:0;color:var(--teal)}
+@media(max-width:520px){.sInputs{grid-template-columns:1fr 1fr}}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -244,12 +254,28 @@ body:has(#jMail[open]){overflow:hidden}
 
 <dialog id="jMail" aria-label="Campaign message preview">
 <div class="jTools"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Mobile</button><button type="button" autofocus>Close ×</button><button type="button" aria-pressed="false">Dark</button></div><div id="jTest" hidden><b>Simulate the 48-hour check</b><br><label>Swimmer <select><option>Sam</option><option>Jo</option></select></label> <label>Status <select><option>Pending</option><option>Booked</option><option>Full</option><option>Unsubscribed</option></select></label> <label>Opted-in channel <select><option>Email</option><option>SMS</option><option>Push</option></select></label></div>
+<form id="jTeam" hidden autocomplete="off">
+<strong>Try a different squad</strong> · Example data
+<div class="sInputs">
+<label>Captain<input name="captain" maxlength="24" value="Aidan" required></label>
+<label>Squad<input name="squad" maxlength="40" value="Dawn Dippers" required></label>
+<label>Registered<input name="count" type="number" min="1" max="8" value="5" required></label>
+<label>Team goal<input name="places" type="number" min="2" max="8" value="8" required></label>
+<label>Raised (£)<input name="raised" type="number" min="0" max="999999" value="675" required></label>
+<label>Target (£)<input name="target" type="number" min="1" max="999999" value="1200" required></label>
+</div>
+<label><input name="page" type="checkbox" checked> Fundraising page live</label>
+<label><input name="closed" type="checkbox"> Recruitment closed</label>
+<details><summary>Send rules</summary>After the first week, check for a live page, then a fundraising milestone, then open places. Stop recruiting once the team is full or closed. Hold for 48 hours after any other marketing send. Send a milestone once per target. After the event, use verified totals only.</details>
+<p id="jRule" aria-live="polite"></p>
+</form>
 <div id="jLetter"></div>
 </dialog></section>
 <script>
 (()=>{
 const by=id=>document.getElementById('j'+id);
 const letters={
+progress:['Your live squad update'],report:['Your post-event impact report'],
 code:['Your squad starts here','Name it. Claim it. Rally your crew.','Hi Aidan, your Shepperton captain code is WAVE27. Use it when you register to start your relay team.','All you need today is a team name and your own entry. Once you’re in, we’ll send you a link for the group chat. The midnight shift can wait.','Start my team','kit'],
 resume:['Still choosing a team name?','Save the debate for the group chat.','Hi Aidan, you asked for a captain code a couple of days ago. Still waiting for six friends to agree on a name? You can enter while they debate it.','Return to your entry and use WAVE27. Once you’ve registered, your friends can join individually using your team link.','Resume my entry','kit'],
 share:['Who’s on your midnight shift?','The first name on the team sheet is yours.','Hi Aidan, welcome to the Dawn Dippers! Your team is ready for company.','Your personal invite is ready to share. Send it to the friend who loves a sunrise dip, then see who’s up for swimming under the stars. Each friend confirms their own place.','See my invitation','invite'],
@@ -296,7 +322,8 @@ const routes=[
 start('Captain requests a code')+send('code')+ask('Team created within 48 hours?')+
 fork('Yes',go('kit','Open recruitment kit'), 'No',send('resume')+end('On completion → recruitment kit. Otherwise pause.', 'kit'))+'</div><div class="jChain">'+
 start('Team created','kit')+send('share')+ask('Still looking for swimmers after 72 hours?')+
-fork('Yes',send('room')+end('Match only by mutual agreement. Stop once the captain closes recruitment.'),'No',send('fund')+end('Stop recruitment reminders.'))],
+fork('Yes',send('room')+end('Match only by mutual agreement. Stop once the captain closes recruitment.'),'No',send('fund')+end('Stop recruitment reminders.'))+'</div><div class="jChain">'+
+start('Weekly check · active captain')+send('progress','Personalised email · edit the data')+ask('Event finished and results verified?')+fork('Yes',send('report')+end('Thank the team. Stop event reminders.'),'No',end('Recheck next week. Skip unchanged updates and respect the frequency cap.'))],
 ['Squad member','Confirmed joins per unique invitation visitor','The captain shares the link. Recovery requires the swimmer’s own opt-in and a place still available. If the squad fills, offer matching on the site instead.',
 start('Captain shares a personal link')+send('invite')+ask('Has the swimmer confirmed their place?')+
 fork('Yes',go('joined','Go to welcome'), 'No',ask('Checkout paused for 48 hours with permission to follow up?')+fork('Yes',send('finish','Preferred channel')+go('joined','Booked → welcome'),'No',end('No recovery message.')))+'</div><div class="jChain">'+
@@ -335,18 +362,52 @@ function resize(n){letter.classList.toggle('narrow',n===1);[0,1].forEach(i=>cont
 controls[0].onclick=()=>resize(0);controls[1].onclick=()=>resize(1);
 controls[2].onclick=()=>modal.close();
 controls[3].onclick=()=>{let on=letter.classList.toggle('night');controls[3].setAttribute('aria-pressed',on)};
+const form=by('Team');
+form.onsubmit=e=>e.preventDefault();
+function teamMail(report){
+ const f=form.elements;
+ const num=k=>f[k].valueAsNumber;
+ const name=k=>f[k].value.trim().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const n=num('count'),max=num('places'),live=f.page.checked,raised=live?num('raised'):0,target=num('target'),closed=f.closed.checked||n>=max;
+ const captain=name('captain'),squad=name('squad');
+ f.raised.disabled=!live;
+ if(!form.checkValidity()||n>max||!captain||!squad){
+ by('Rule').textContent='Check the fields. Registered swimmers cannot exceed the team goal. Use whole pounds and a positive target.';
+ return '<div class="jBody">Preview paused until the details are valid.</div>';
+ }
+ const cash=x=>'£'+x.toLocaleString('en-GB');
+ const pct=Math.floor(100*raised/target),lessons=Math.floor(raised/15),open=max-n;
+ const impact=lessons?'At £15 a lesson, that could help fund <b>'+lessons+' one-to-one '+(lessons===1?'lesson':'lessons')+'</b> for disabled children.':'Every £15 could help fund a one-to-one swimming lesson for a disabled child.';
+ const [rule,subject,headline,copy,label,link]=report?
+ ['Post-event · recruitment off','Look what you made possible, '+captain,'The last shift is over.','Thank you for bringing '+squad+' to the lake. From the first splash to the final handover, you were part of something worth sharing.','Meet the children and teachers','relay-impact']:
+ !live?['Activate fundraising','One link for the whole squad','Give your swim a goal.','Set up your team page and tell friends why you’re swimming. Your team can share one link from the first donation to the last.','Explore your fundraising goal','impact']:
+ raised>=target?['Celebrate · suppress reminders',squad+' reached the target!','You did it, '+captain+'!','You set a goal of '+cash(target)+' and your squad delivered. Take a moment to thank everyone who helped.','See what your swim supports','relay-impact']:
+ !closed?['Recruit · places available',squad+' has room for '+open+' more','Who’s taking sunrise?','You’ve got '+n+' swimmers signed up. If each new teammate raises £150, filling the remaining '+(open===1?'place':'places')+' could help fund another '+open*10+' lessons.','Invite a teammate','message-invite']:
+ ['Fundraise · recruitment off',squad+' is ready for the lake','The crew’s all here.','You’re '+cash(target-raised)+' away from your goal. Share the story behind your swim with the people cheering you on.','Explore your impact','impact'];
+ by('Rule').textContent='Selected message · '+rule;
+ const bar=Math.min(pct,100);
+ return '<div class="jMeta"><b>Subject · '+subject+'</b><br>Preview · '+n+' swimmers. One squad. '+(live?cash(raised)+' raised.':'One shared goal.')+'</div><div class="jBand">LEVEL WATER &nbsp; / &nbsp; SHEPPERTON</div><div class="photo" style="background-position:'+(report?'center':'right')+' 30%"></div>'+
+ '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font:16px/1.5 Arial;color:inherit"><tr><td style="padding:6%;overflow-wrap:anywhere"><b style="text-transform:uppercase;letter-spacing:1px">'+squad+'</b><h3>'+headline+'</h3>Hi '+captain+',<p>'+copy+'</p>'+
+ '<table role="presentation" width="100%" cellspacing="0" style="background:#123b41;color:white;border-radius:14px"><tr><td style="padding:20px"><b style="color:#ffe64a">'+n+(report?' swimmers took part':closed?' swimmers · team complete':' of '+max+' swimmers registered')+'</b><br><strong style="font-size:24px">'+cash(raised)+'</strong> of '+cash(target)+' · '+pct+'%<div style="margin-top:10px;height:10px;background:#47676c;border-radius:8px"><div style="height:10px;border-radius:8px;background:#ffe64a;width:'+bar+'%"></div></div></td></tr></table>'+
+ '<p>'+impact+'</p><a class="jAction" href="#'+link+'">'+label+' →</a></td></tr></table>';
+}
 function preview(id){
  const [subject,title,first,second,cta,to]=letters[id];
  const chat=id==='invite';
- const dt=id==='finish';
+ const dt=id==='finish',dynamic=id==='progress'||id==='report';
+ form.hidden=!dynamic;
+ form.oninput=paint;
+ form.elements.page.disabled=id==='report';
+ form.elements.closed.disabled=id==='report';
+ if(id==='report')form.elements.page.checked=true;
  by('Test').hidden=!dt;
  function paint(){
  const [person,state,channel]=[...by('Test').querySelectorAll('select')].map(s=>s.value);
  const replace=x=>dt?x.replaceAll('Sam',person):x;
  const action='<a class="jAction" href="#'+(to==='invite'?'message-': ['impact','find-your-squad','relay-impact'].includes(to)?'':'flow-')+to+'">'+cta+' →</a>';
- const msg=dt&&state!=='Pending'?'<div class="jBody"><b>No recovery sent</b><p>'+({Booked:'Registration confirmed. Cancel the queued reminder and move to the welcome email.',Full:'Team full. Suppress the invitation and offer squad matching on the site.',Unsubscribed:'No permission. Remove the swimmer from promotional reminders.'})[state]+'</p></div>':
+ const msg=dynamic?teamMail(id==='report'):dt&&state!=='Pending'?'<div class="jBody"><b>No recovery sent</b><p>'+({Booked:'Registration confirmed. Cancel the queued reminder and move to the welcome email.',Full:'Team full. Suppress the invitation and offer squad matching on the site.',Unsubscribed:'No permission. Remove the swimmer from promotional reminders.'})[state]+'</p></div>':
  dt&&channel!=='Email'?'<div class="jBody"><b>'+channel+' · 48 hours</b><div class="jBubble">'+(channel==='SMS'?person+', still up for Shepperton? Finish joining Aidan’s Dawn Dippers. Level Water · Reply STOP to opt out.':'<b>Early birds wanted</b><br>'+person+', pick up your entry for Aidan’s squad at Shepperton.')+'<p>'+action+'</p></div></div>':
- chat?'<div class="jBody"><b>Group chat · Aidan</b><div class="jBubble"><b>'+title+'</b><p>'+first+'</p><p>'+second+'</p>'+action+'</div></div>':
+ chat?'<div class="jBody"><b>Group chat · '+form.elements.captain.value.replace(/[&<>]/g,'')+'</b><div class="jBubble"><b>'+title+'</b><p>'+first+'</p><p>'+second.replace('the Dawn Dippers',()=>form.elements.squad.value.replace(/[&<>]/g,''))+'</p>'+action.replace('Aidan’s squad','the squad')+'</div></div>':
  '<div class="jMeta"><strong>Subject &nbsp; '+subject+'</strong><br>Preview &nbsp; '+extra[id]+'</div><div class="jBand">LEVEL WATER &nbsp; / &nbsp; WILD SWIM RELAY</div><div class="photo" style="background-position:'+(['right','right','right','left','center'][current])+' 30%"></div><div class="jBody"><div class="section-label">SHEPPERTON · SUMMER 2027</div><h3>'+title+'</h3><p>'+replace(first)+'</p><p>'+second+'</p>'+action+'</div>';
  letter.innerHTML=msg+'<div class="jMeta">Campaign sample · Actions explore the proposal. No live bookings or messages.</div>';
  }
