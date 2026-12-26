@@ -85,7 +85,74 @@ body:has(#jMail[open]){overflow:hidden}
 #jTeam details{margin:4px 0;padding:6px 0}
 #jRule{font-weight:bold;margin:0;color:var(--teal)}
 @media(max-width:520px){.sInputs{grid-template-columns:1fr 1fr}}
-</style><style>
+#jLetter{container-type:inline-size}
+#jLetter .relayArt{overflow-wrap:anywhere;font-size:16px;line-height:1.45}
+.relayArt .stamp{font:bold 12px/1.45 Arial;letter-spacing:1.4px;text-transform:uppercase}
+#jLetter .relayArt h3{font-size:clamp(32px,8cqw,48px);line-height:.99;letter-spacing:-1.4px;margin:12px 0 16px;color:inherit}
+#jLetter .relayArt .photo{height:auto;aspect-ratio:4/3;background-position:right 23%}
+#jLetter .relaySpread{display:grid;grid-template-columns:1fr 1fr;background:var(--yellow);color:var(--navy);align-items:center}
+#jLetter .relaySpread .photo{align-self:stretch;aspect-ratio:auto;min-height:228px}
+#jLetter .relaySpread h3{font-size:clamp(30px,6.6cqw,41px);margin-bottom:0}
+.relaySpread>div:first-child{padding:10%}
+.relayCode{margin:18px 0;border:2px dashed var(--teal);border-radius:12px;text-align:center;padding:13px}
+.relayCode strong{display:block;font:bold 30px monospace;letter-spacing:5px}
+.relayInvite{padding:5%;background:var(--teal)}
+.relayTicket{border-radius:16px;background:var(--cream);color:var(--navy);overflow:hidden}
+.relayTicket header{padding:15px 6%;background:var(--pink);color:white}
+.relayStub{position:relative;border-top:2px dashed #749697;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.relayStub:before,.relayStub:after{content:'';position:absolute;top:-12px;height:22px;width:22px;background:var(--teal);border-radius:50%}
+.relayStub:before{left:-11px}.relayStub:after{right:-11px}
+.relayArt .jBody{padding:5% 6%}
+.relayTicket .jBody p:last-child{margin-bottom:0}
+.relayMeet{background:var(--navy);color:white;padding:6%;background-image:radial-gradient(circle at 92% 10%,#227779 0 12%,transparent 12.3%)}
+.relayMeet .stamp{color:var(--yellow)}
+.relayMatch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.relayMatch div{border-top:2px solid #83cbc6;padding-top:10px}
+.relayMatch strong{display:block;font-size:21px}
+.relayMatch span{font-size:14px;color:#cdece9}
+#jLetter.night .relayCode{border-color:#a2e4df}
+#jLetter.night .relayTicket{background:#123b41;color:white}
+#jLetter.night .relaySpread{background:#19565b;color:var(--yellow)}
+#jLetter.night .relayMeet{background-color:#092c32}
+@container(max-width:470px){
+ #jLetter .relaySpread{grid-template-columns:1fr}
+ #jLetter .relaySpread .photo{aspect-ratio:4/3;min-height:0;grid-row:1}
+ .relaySpread>div:first-child{padding:6%}
+ #jLetter .relaySpread h3{font-size:32px}
+ .relayMatch strong{font-size:18px}
+}
+
+#jLetter .relayScene{width:100%;aspect-ratio:var(--ratio,1.5);background-color:#bddbd7;background-size:408% 408%;background-position:var(--x) var(--y);background-repeat:no-repeat}
+#jLetter[data-scene="reunion"] .relayScene{background-image:url('assets/campaign-photo.jpg');background-size:300% auto;background-position:right 23%;aspect-ratio:4/3}
+#jLetter .relaySpread{grid-template-columns:1fr}
+#jLetter .relaySpread>div:first-child{padding:5% 6%}
+#jLetter .relaySpread h3{font-size:clamp(28px,6cqw,40px)}
+#jLetter .relayStrip{margin:14px 0;font-size:15px;font-weight:bold;line-height:1.45;background:var(--cream);color:var(--navy);padding:14px 16px;border-left:5px solid var(--teal)}
+#jLetter[data-scene="resume"] .relayStrip{border:2px dashed var(--teal);border-radius:12px}
+#jLetter:is([data-scene="guide"],[data-scene="fund"]) .relayStrip{background:var(--yellow);font-size:clamp(17px,4cqw,23px);letter-spacing:-.4px;border:0;text-align:center}
+#jLetter:is([data-scene="challenge"],[data-scene="share"],[data-scene="reunion"]) .jBand{background:var(--pink)}
+#jLetter[data-scene="welcome"] .relayStrip{background:#cff5df;border:none;border-radius:24px;text-align:center}
+#jLetter[data-scene="finish"] .relayStrip{border:0;border-bottom:5px solid var(--teal)}
+#jLetter[data-scene="return"] .relayScene{width:90%;margin:5% auto 0;transform:rotate(-1.5deg);border:6px solid white;box-shadow:0 4px 18px #123b4133}
+#jLetter[data-scene="return"] .relayStrip{background:transparent;font:italic 22px Georgia;color:inherit;border:0;padding:0}
+#jLetter[data-scene="profile"] .relayStrip{border:0;background:var(--pink);color:white;border-radius:20px;text-align:center}
+#jLetter[data-scene="waiting"] .relayStrip{border-left:5px solid var(--pink)}
+#jLetter:is([data-scene="challenge"],[data-scene="reunion"]) h3{font-style:italic}
+#jLetter[data-scene="report"] .jBand{background:var(--yellow);color:var(--navy)}
+#jLetter .relayScene{background-image:url('assets/relay-stories.webp')}
+#jTeam.inviting :is(label:has([name=page]),label:has([name=raised]),label:has([name=target]),details){display:none}
+#jTeam.inviting .sInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#priorities{padding:24px 4%;margin-top:24px;background:var(--cream);border-radius:16px;scroll-margin-top:100px}
+#priority-title{font-size:clamp(24px,3vw,34px);margin:10px 0;line-height:1.08}
+#queue{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#queue fieldset{border:1px solid #93b2ae;border-radius:12px;min-width:0;margin:0;padding:14px}
+#queue legend,#queue a{font-weight:bold;color:var(--teal)}
+#queue label{display:block;cursor:pointer;padding:6px 0}
+#queue input{width:17px;height:17px;vertical-align:middle;accent-color:var(--teal)}
+#queueResult{margin:20px 0;background:white;border-radius:12px;padding:10px 16px}
+#queueResult>div{display:grid;grid-template-columns:35% 1fr;padding:10px 0;gap:6px;border-bottom:1px solid var(--line)}
+#queueResult b{color:var(--teal)}
+@media(max-width:680px){#queue,#queueResult>div{grid-template-columns:1fr}}</style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
 .relay-proof>div{min-width:0;scroll-margin-top:22px}
@@ -145,7 +212,7 @@ body:has(#jMail[open]){overflow:hidden}
 <div class="growth-steps">
 <article><h3>Acquire.</h3><p>Reach new swimmers and potential captains through local swimming clubs, outdoor groups and targeted social ads.</p></article>
 <article><h3>Activate.</h3><p>Help interested swimmers finish registering. Follow up with people who requested a captain code but haven’t yet started a team.</p></article>
-<article><h3>Amplify.</h3><p>Give captains a personalised invitation to share with friends and colleagues. Show how much one more teammate could help their squad raise.</p></article>
+<article><h3>Amplify.</h3><p>Give each squad its own page with a team code and available places. Show how much one more teammate could help their squad raise.</p></article>
 </div>
 <div class="growth-purpose"><h3>The wider impact</h3><p>More swimmers can help fund more one-to-one lessons for disabled children. After the relay, I’d share stories from the pool with each squad and invite them back next summer.</p></div></div></section>
 <section class="research wrap" id="research" aria-labelledby="research-heading">
@@ -161,7 +228,7 @@ body:has(#jMail[open]){overflow:hidden}
 <p class="lead">First, I’d confirm the venue can accommodate 1,000 swimmers and compare bookings with the same point last year. That gives us a baseline for how many registrations we’d expect without changing the campaign.</p>
 <div class="growth-steps">
 <article><h4>Where do captains drop out?</h4><p>Compare code requests with completed captain registrations. If many codes go unused, I’d test a follow-up that walks captains through setting up a team.</p></article>
-<article><h4>Which squads want to grow?</h4><p>Compare intended team size with confirmed swimmers. A team of four may already be complete. I’d offer personalised invitations to captains who still want help filling places.</p></article>
+<article><h4>Which squads want to grow?</h4><p>Compare intended team size with confirmed swimmers. A team of four may already be complete. I’d offer squad matching to captains who want help filling places.</p></article>
 <article><h4>Where do new teams come from?</h4><p>Compare acquisition costs, completed registrations and fundraising by source. If a club partnership consistently brings in full squads, I’d approach similar clubs next.</p></article>
 </div></div></section>
 <section class="creatives" id="creative"><div class="wrap"><div class="section-label">CREATIVE DIRECTION</div><h2>Three motivations.<br>One campaign.</h2><div class="rationale"><span class="section-label">THE CREATIVE RATIONALE</span><p>Swimming brings joy, adventure, community and a sense of achievement. Each advert invites swimmers to help remove the barriers that keep disabled children from experiencing the same.</p></div><div class="creative-grid"><article class="creative-card a"><div class="ad art-a"><div class="adphoto photo adventure"></div><div class="adtext"><span>ADVENTURE / SUMMER 2027</span><h3>Dive in.<br>Make waves.</h3><p>This summer, your swim could make all the difference.</p><div class="adcta">Find your next adventure ↗</div></div></div><h3>Adventure-led</h3><p>Think your squad could take the top fundraising spot?</p><a class="story-link" href="#team-results">Meet last year’s top 5 ↓</a></article><article class="creative-card b"><div class="ad art-b"><div class="adphoto photo impact"></div><div class="adtext"><span>IMPACT / SUMMER 2027</span><h3>Where your swim ends,<br>theirs begins.</h3><p>Help more children discover the joy of swimming.</p><a class="adcta" href="#relay-impact">Make every stroke count ↓</a></div></div><h3>Impact-led</h3><p>Show how fundraising helps disabled children learn to swim.</p><a class="story-link" href="#relay-impact">Meet the children and their teachers ↓</a></article><article class="creative-card c"><div class="ad art-c"><div class="adphoto photo community"></div><div class="adtext"><span>COMMUNITY / SUMMER 2027</span><h3>Good friends.<br>A great cause.<br>Summer swim sorted.</h3><div class="adcta">Gather your squad ↗</div></div></div><h3>Community-led</h3><p>Make captain recruitment and team formation feel welcoming and achievable.</p><a class="story-link" href="#swimmer-stories">Hear from the swimmers who were there ↓</a><br><a class="story-link" href="#find-your-squad">No squad? No problem. ↓</a></article></div><p class="fine">Illustrative campaign mock-ups. Photography is conceptual, not an actual Level Water event or beneficiary. Creative CTAs shown for exploration; compare variants using a consistent registration CTA in the initial controlled test.</p></div></section>
@@ -238,22 +305,47 @@ body:has(#jMail[open]){overflow:hidden}
 <ol aria-label="Top five fundraising teams, illustrative standings"><li><div><span>The Midnight Dippers</span><strong>£6,240</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:100.00%"></i></div></li><li><div><span>Relay Good Friends</span><strong>£5,385</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:86.30%"></i></div></li><li><div><span>The Soggy Biscuits</span><strong>£4,695</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:75.24%"></i></div></li><li><div><span>Buoy Oh Buoy</span><strong>£3,870</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:62.02%"></i></div></li><li><div><span>The Dawn Patrol</span><strong>£3,210</strong></div><div aria-hidden="true" class="relay-bar"><i style="width:51.44%"></i></div></li></ol>
 <a class="story-link" href="#impact">See what your squad could raise ↑</a>
 </div></section>
-<section class="wrap" id="activation"><div class="section-label">MULTICHANNEL ACTIVATION</div><h2>Meet swimmers where they are.</h2><p class="lead">Prioritise warm audiences and high-intent discovery first, then expand into new communities with measurable, incremental experiments.</p><div class="channels"><article><div class="channel-tag">01 / OWNED</div><h3>Email & CRM</h3><p>Re-engage past participants; nurture interested captains and remind incomplete teams to invite teammates, subject to consent and existing journeys.</p><strong><a href="#journeys">Explore five CRM journeys ↓</a></strong></article><article><div class="channel-tag">02 / PAID</div><h3>Meta & Instagram</h3><p>Test three creative territories with comparable audiences; retarget eligible visitors and exclude completed registrants.</p><strong>CTA: Find your next adventure</strong></article><article><div class="channel-tag">03 / SEARCH</div><h3>Google Ad Grants & SEO</h3><p>Validate existing search conversion tracking; target relevant non-branded queries and improve event discovery pages.</p><strong>CTA: Explore summer swims</strong></article><article><div class="channel-tag">04 / ORGANIC</div><h3>Social & content</h3><p>Share relay footage, swimmer stories, training tips and accessible explanations. Test short-form content on appropriate channels, including TikTok if justified.</p><strong>CTA: Meet your next challenge</strong></article><article><div class="channel-tag">05 / PARTNERSHIPS</div><h3>Clubs & community</h3><p>Work with swimming and triathlon clubs, leisure centres, university societies and local outdoor groups. Supply ready-to-share assets and track partner links.</p><strong>CTA: Bring your club</strong></article><article><div class="channel-tag">06 / OUTREACH</div><h3>Captains & referrals</h3><p>Build on the existing captain kit; equip ambassadors with shareable invitations and prioritise outreach to unfinished teams.</p><strong>CTA: Get the team together</strong></article><article><div class="channel-tag">07 / EARNED</div><h3>PR & creators</h3><p>Pitch local event stories, inclusive swimming and authentic participant-led content; investigate relevant creator collaborations.</p><strong>CTA: Be part of the story</strong></article><article><div class="channel-tag">08 / B2B</div><h3>Corporate teams</h3><p>Reach employers via LinkedIn and direct partnerships with a shared team-building and fundraising proposition.</p><strong>CTA: Take the challenge together</strong></article></div></section>
+<section class="wrap" id="activation"><div class="section-label">MULTICHANNEL ACTIVATION</div><h2>Meet swimmers where they are.</h2><p class="lead">Prioritise warm audiences and high-intent discovery first, then expand into new communities with measurable, incremental experiments.</p><div class="channels"><article><div class="channel-tag">01 / OWNED</div><h3>Email & CRM</h3><p>Re-engage past participants; nurture interested captains and remind incomplete teams to invite teammates, subject to consent and existing journeys.</p><strong><a href="#journeys">Explore five CRM journeys ↓</a></strong></article><article><div class="channel-tag">02 / PAID</div><h3>Meta & Instagram</h3><p>Test three creative territories with comparable audiences; retarget eligible visitors and exclude completed registrants.</p><strong>CTA: Find your next adventure</strong></article><article><div class="channel-tag">03 / SEARCH</div><h3>Google Ad Grants & SEO</h3><p>Validate existing search conversion tracking; target relevant non-branded queries and improve event discovery pages.</p><strong>CTA: Explore summer swims</strong></article><article><div class="channel-tag">04 / ORGANIC</div><h3>Social & content</h3><p>Share relay footage, swimmer stories, training tips and accessible explanations. Test short-form content on appropriate channels, including TikTok if justified.</p><strong>CTA: Meet your next challenge</strong></article><article><div class="channel-tag">05 / PARTNERSHIPS</div><h3>Clubs & community</h3><p>Work with swimming and triathlon clubs, leisure centres, university societies and local outdoor groups. Supply ready-to-share assets and track partner links.</p><strong>CTA: Bring your club</strong></article><article><div class="channel-tag">06 / OUTREACH</div><h3>Captains & referrals</h3><p>Build on the captain kit with individual team pages and support for squads seeking swimmers.</p><strong>CTA: Get the team together</strong></article><article><div class="channel-tag">07 / EARNED</div><h3>PR & creators</h3><p>Pitch local event stories, inclusive swimming and authentic participant-led content; investigate relevant creator collaborations.</p><strong>CTA: Be part of the story</strong></article><article><div class="channel-tag">08 / B2B</div><h3>Corporate teams</h3><p>Reach employers via LinkedIn and direct partnerships with a shared team-building and fundraising proposition.</p><strong>CTA: Take the challenge together</strong></article></div></section>
 <section class="wrap" id="journeys" aria-labelledby="journey-heading">
 <div class="section-label">CRM · INTERACTIVE WORKFLOWS</div>
 <h2 id="journey-heading">Every swimmer has a different starting point.</h2>
 <p class="lead">Choose a swimmer and follow the branches. Open any email or invitation to read the full message. Names, links and timings are examples. Nothing is sent or saved.</p>
 <div id="jRoles" role="group" aria-label="Choose a workflow"></div>
 <p id="jKpi" aria-live="polite"></p>
-<div id="jBoard"></div>
-<details><summary>Behind the automation</summary><p id="jLogic"></p>
-<p><b>One active journey per event.</b> A confirmed role takes priority over previous participation or training interests. Check consent, channel preferences, team availability and booking status again before each send. Cancel queued reminders on conversion, withdrawal or opt-out. Keep essential booking updates separate.</p>
-<p><b>Limit follow-ups.</b> Allow one promotional email per 48 hours across journeys. Skip stale reminders. Re-enter matching only when requested, and only offer a new squad. Use team IDs to count each confirmed swimmer once.</p>
-<p><b>After registration.</b> Help swimmers set up fundraising if needed, celebrate their first donation and share event preparation. After the swim, report confirmed results and invite eligible swimmers back next season.</p></details>
+<p><a href="#priorities">Test message priorities ↓</a> · <a href="#message-invite">Edit a squad invitation →</a></p><div id="jBoard"></div>
+<section id="priorities" aria-labelledby="priority-title">
+<div class="section-label">CRM · PRIORITY SIMULATOR</div>
+<h3 id="priority-title">Five messages are ready. What gets through?</h3>
+<p>A captain can recruit teammates and fundraise at the same time. Select messages due for one captain, then change the eligibility checks to see what happens.</p>
+<form id="queue">
+<fieldset><legend>Messages due now</legend>
+<label><input type="checkbox" name="p1"> P1 · Essential event time change</label>
+<label><input type="checkbox" name="p2"> P2 · Requested squad match available</label>
+<label><input type="checkbox" name="p3" checked> P3 · New teammate joined</label>
+<label><input type="checkbox" name="p4" checked> P4 · Fundraising milestone reached</label>
+<label><input type="checkbox" name="p5" checked> P5 · General summer campaign</label></fieldset>
+<fieldset><legend>Eligibility</legend>
+<label><input type="checkbox" name="eligible" checked> Marketing permission for this channel</label>
+<label><input type="checkbox" name="cool"> Promotional contact limit reached</label>
+<label><input type="checkbox" name="done"> Milestone already celebrated</label>
+<label><input type="checkbox" name="withdraw"> Withdrawn from this event</label>
+<a href="#message-invite">Edit squad size and recruitment status →</a></fieldset>
+</form>
+<div id="queueResult" aria-live="polite"></div>
+<p class="fine">Illustrative decisions only. P1 goes immediately and separately. P2 is a requested, time-sensitive service update. P3–P5 are promotional in this example. If two promotions qualify, the lower priority number wins. Recheck queued items before delivery and discard expired or superseded messages.</p>
+</section><details><summary>Behind the automation</summary>
+<p id="jLogic"></p>
+<p><b>Which journey wins?</b> I’d keep one recruitment journey per swimmer per event. A chosen role replaces training or reunion prompts. Recruitment, fundraising and preparation can run concurrently. Booking ends acquisition for that swimmer. A registered captain can still receive team support while recruiting.</p>
+<p><b>Before every promotional send</b> I’d check the latest booking, squad capacity, withdrawal status and permission for the chosen channel. If the data is missing or stale, hold the send. Honour opt-outs immediately. Send essential booking and event information separately, without promotional content.</p>
+<p><b>How often?</b> I’d test recovery at 1 versus 24 hours after checkout pauses, and code reminders at 24 versus 72 hours. Compare incremental bookings and opt-outs against a holdout. Use one permitted channel per reminder. Suppress stale messages.</p>
+<p><b>How would I measure it?</b> Count each confirmed swimmer once per event using their participant ID. Use team ID to group swimmers, and remove cancellations. Compare eligible swimmers with a holdout group to estimate additional bookings.</p>
+<p><b>After registration</b> I’d check whether a fundraising page is active before suggesting setup. For opted-in swimmers, test a first-donation thank-you and a verified post-event impact update. Check eligibility afresh next season.</p>
+<p>These are proposed campaign rules. Timings are proposed experiments. The simulator uses example data and has no connection to live bookings.</p>
+</details>
 <a href="#email">See the full captain email on desktop or mobile ↓</a>
 
 <dialog id="jMail" aria-label="Campaign message preview">
-<div class="jTools"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Mobile</button><button type="button" autofocus>Close ×</button><button type="button" aria-pressed="false">Dark</button></div><div id="jTest" hidden><b>Simulate the 48-hour check</b><br><label>Swimmer <select><option>Sam</option><option>Jo</option></select></label> <label>Status <select><option>Pending</option><option>Booked</option><option>Full</option><option>Unsubscribed</option></select></label> <label>Opted-in channel <select><option>Email</option><option>SMS</option><option>Push</option></select></label></div>
+<div class="jTools"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Mobile</button><button type="button" autofocus>Close ×</button><button type="button" aria-pressed="false">Dark</button></div><div id="jTest" hidden><b>Simulate checkout recovery</b><br><label>Swimmer <select><option>Sam</option><option>Jo</option></select></label> <label>Status <select><option>Pending</option><option>Booked</option><option>Full</option><option>Unsubscribed</option><option>Withdrawn</option><option>Unknown</option></select></label> <label>Opted-in channel <select><option>Email</option><option>SMS</option><option>Push</option></select></label> <label>Contact limit <select><option>Available</option><option>Reached</option></select></label> <label>Recovery <select><option>Not sent</option><option>Already sent</option></select></label></div>
 <form id="jTeam" hidden autocomplete="off">
 <strong>Try a different squad</strong> · Example data
 <div class="sInputs">
@@ -266,7 +358,7 @@ body:has(#jMail[open]){overflow:hidden}
 </div>
 <label><input name="page" type="checkbox" checked> Fundraising page live</label>
 <label><input name="closed" type="checkbox"> Recruitment closed</label>
-<details><summary>Send rules</summary>After the first week, check for a live page, then a fundraising milestone, then open places. Stop recruiting once the team is full or closed. Hold for 48 hours after any other marketing send. Send a milestone once per target. After the event, use verified totals only.</details>
+<details><summary>Send rules</summary>After the first week, check for a live page, then a fundraising milestone, then open places. Stop recruiting once the team is full or closed. Apply contact limits and check competing messages before delivery. Send a milestone once per target. After the event, use verified totals only.</details>
 <p id="jRule" aria-live="polite"></p>
 </form>
 <div id="jLetter"></div>
@@ -278,24 +370,24 @@ const letters={
 progress:['Your live squad update'],report:['Your post-event impact report'],
 code:['Your squad starts here','Name it. Claim it. Rally your crew.','Hi Aidan, your Shepperton captain code is WAVE27. Use it when you register to start your relay team.','All you need today is a team name and your own entry. Once you’re in, we’ll send you a link for the group chat. The midnight shift can wait.','Start my team','kit'],
 resume:['Still choosing a team name?','Save the debate for the group chat.','Hi Aidan, you asked for a captain code a couple of days ago. Still waiting for six friends to agree on a name? You can enter while they debate it.','Return to your entry and use WAVE27. Once you’ve registered, your friends can join individually using your team link.','Resume my entry','kit'],
-share:['Who’s on your midnight shift?','The first name on the team sheet is yours.','Hi Aidan, welcome to the Dawn Dippers! Your team is ready for company.','Your personal invite is ready to share. Send it to the friend who loves a sunrise dip, then see who’s up for swimming under the stars. Each friend confirms their own place.','See my invitation','invite'],
+share:['Who’s on your midnight shift?','The first name on the team sheet is yours.','Hi Aidan, welcome to the Dawn Dippers! Your team is ready for company.','Your team page is ready. Check the squad name and see where new swimmers can confirm their own places.','View my squad page','invite'],
 room:['Room for one more?','Meet a swimmer looking for a team.','Hi Aidan, you said you’d like a few more Dawn Dippers. If the group chat has gone quiet, we can help.','Tell us how many places you want to fill and which shifts are open. We’ll suggest a swimmer who fits and only introduce you if you both agree. If your team is ready, mark it complete.','Explore squad matching','find-your-squad'],
 fund:['Your squad is ready. What could you raise?','Your finish line could be their first splash.','Hi Aidan, the Dawn Dippers are ready for the lake. Now pick a fundraising goal together.','Four swimmers raising £150 each could help fund 40 one-to-one lessons for disabled children, at £15 a lesson. Try your own numbers before you share your goal.','Try our squad calculator','impact'],
-invite:['Aidan · Dawn Dippers','Fancy a swim, Sam?','I’ve signed up for the 24-hour relay at Shepperton. We’ll take turns, so you don’t have to swim all day! I’m claiming sunrise unless you beat me to it.','Want to join the Dawn Dippers? Here’s our team link. You can check the details before you decide.','Join Aidan’s squad','squad'],
+invite:['Personalised squad invitation','Fancy a swim, Sam?','I’ve signed up for the 24-hour relay at Shepperton. We’ll take turns, so you don’t have to swim all day! I’m claiming sunrise unless you beat me to it.','Want to join the Dawn Dippers? Here’s our team link. You can check the details before you decide.','Join Aidan’s squad','squad'],
 finish:['Still up for a swim with Aidan?','Your next shift could be at the lake.','Hi Sam, you started joining the Dawn Dippers. If you’re still keen, use the link below to pick up your entry.','Check the squad name and available places, then confirm your entry. We’ll email you when you’re in.','Continue my entry','joined'],
-welcome:['You’re in the Dawn Dippers!','Welcome to the squad, Sam.','Your place in the Shepperton relay is confirmed. Aidan can now see your name on the team list.','While you decide who gets the sunrise shift, take a moment to meet the children and teachers behind the swim. Their stories can help you explain why you’re fundraising.','Meet the swimmers','relay-impact'],
+welcome:['You’re in the Dawn Dippers!','Welcome to the squad, Sam.','Your place in the Shepperton relay is confirmed. Aidan can now see your name on the team list.','Keep this confirmation for your records. If your plans change, contact the event team using your booking details.','Review my booking status','joined'],
 profile:['Sunrise or midnight?','Let’s find your people.','Hi Jo, we’ll start with your usual swim pace and the shifts you’d enjoy. Then the important question. Which snack would earn you a permanent spot on the team?','Tell us a little about yourself. We’ll check with you before introducing you to a squad.','Explore the questions','find-your-squad'],
 found:['We think we’ve found your people','Meet the Dawn Dippers.','Hi Jo, you asked for a steady pace and an early swim. Aidan’s squad has space for someone who loves a sunrise shift.','Take a look and let us know if you’d like an introduction. We’ll check with Aidan too. If it doesn’t feel right, you can change your preferences or stop matching.','Review my match','solo'],
 waiting:['Still looking for a squad?','How about starting one together?','Hi Jo, it’s been a week and we haven’t found a squad that suits your pace and preferred shift yet.','You can stay on the list, change your preferences or take the lead. As captain you can ask us to introduce you to other swimmers looking for a team.','See how captaining works','captain'],
 guide:['Your Shepperton relay guide','How would you split 24 hours?','Hi Alex, here’s a starting point for your club. Draw up 24 one-hour slots from midday. In a six-person rotation, each swimmer could take four turns.','Ask who wants the late shifts, agree when everyone will rest and plan handovers together. Coming on your own? We can help you find a team that shares your pace.','Explore my routes','choose'],
 challenge:['Make your training mean more','One lake. A whole team behind you.','Hi Alex, your next club challenge could help more disabled children learn to swim.','Bring your training partners or find swimmers who share your pace. Either way, your team can take turns in the water and fundraise together.','Choose my route','choose'],
 return:['Remember sunrise at the lake?','Fancy doing it all again?','Hi Sam, last summer you took a turn in the water at Shepperton. We’d love to see you back on the bank.','Bring the same crew or try a different shift with new friends. If you’re coming on your own this year, tell us what kind of squad you’d like.','Find my squad','find-your-squad'],
-reunion:['Time to get the team back together?','One message to the old group chat.','Hi Aidan, you got everyone to the start line last summer. Who’s keen to go again?','Request a fresh captain code for this year’s relay. You’ll get a new invitation to share so everyone can choose whether to return.','Explore the captain route','captain']
+reunion:['Time to get the team back together?','One message to the old group chat.','Hi Aidan, you got everyone to the start line last summer. Who’s keen to go again?','Request a fresh captain code for this year’s relay. Everyone can choose whether to return on your new squad page.','Explore the captain route','captain']
 };
 const extra={
  code:'Your Shepperton code is inside. The midnight shift can wait.',
  resume:'The team name can wait. Your captain code is inside.',
- share:'A ready-to-send invite for the friend who’s always up first.',
+ share:'Your team page is ready for its first swimmer.',
  room:'One spare shift could be someone else’s first relay.',
  fund:'See how many lessons your team could help fund.',
  invite:'',finish:'Pick up where you left off with the Dawn Dippers.',
@@ -314,23 +406,23 @@ const start=(text,id)=>node('jStart','<small>Trigger</small>'+text,id);
 const ask=text=>node('jAsk','<small>Decision</small>'+text);
 const end=(text,id)=>id?go(id,text):node('','<small>Exit / handover</small>'+text);
 const go=(id,text)=>'<a class="jNode jGoto" href="#flow-'+id+'">'+text+' →</a>';
-const send=(id,when='')=>'<a class="jNode jSend" href="#message-'+id+'"><small>'+(when|| (id==='invite'?'Captain shares':'Send email'))+'</small>'+letters[id][0]+'<span>View '+(id==='invite'?'invitation':id==='finish'?'email / SMS / push':'email')+' →</span></a>';
+const send=(id,when='')=>'<a class="jNode jSend" href="#message-'+id+'"><small>'+(when|| (id==='invite'?'Team page':'Send email'))+'</small>'+letters[id][0]+'<span>View '+(id==='invite'?'squad page':id==='finish'?'email / SMS / push':'email')+' →</span></a>';
 const arm=(label,items)=>'<div class="jArm jChain"><div class="jLabel">'+label+'</div>'+items+'</div>';
 const fork=(a,b,c,d)=>'<div class="jFork">'+arm(a,b)+arm(c,d)+'</div>';
 const routes=[
 ['Captain','Confirmed swimmers per captain at day 14','Check for a redeemed code before reminding. Respect each captain’s preferred team size, even if the squad has fewer than eight swimmers.',
-start('Captain requests a code')+send('code')+ask('Team created within 48 hours?')+
+start('Captain requests a code')+send('code')+ask('Team created by the code check? Test 24 vs 72 hours.')+
 fork('Yes',go('kit','Open recruitment kit'), 'No',send('resume')+end('On completion → recruitment kit. Otherwise pause.', 'kit'))+'</div><div class="jChain">'+
 start('Team created','kit')+send('share')+ask('Still looking for swimmers after 72 hours?')+
 fork('Yes',send('room')+end('Match only by mutual agreement. Stop once the captain closes recruitment.'),'No',send('fund')+end('Stop recruitment reminders.'))+'</div><div class="jChain">'+
-start('Weekly check · active captain')+send('progress','Personalised email · edit the data')+ask('Event finished and results verified?')+fork('Yes',send('report')+end('Thank the team. Stop event reminders.'),'No',end('Recheck next week. Skip unchanged updates and respect the frequency cap.'))],
-['Squad member','Confirmed joins per unique invitation visitor','The captain shares the link. Recovery requires the swimmer’s own opt-in and a place still available. If the squad fills, offer matching on the site instead.',
-start('Captain shares a personal link')+send('invite')+ask('Has the swimmer confirmed their place?')+
-fork('Yes',go('joined','Go to welcome'), 'No',ask('Checkout paused for 48 hours with permission to follow up?')+fork('Yes',send('finish','Preferred channel')+go('joined','Booked → welcome'),'No',end('No recovery message.')))+'</div><div class="jChain">'+
-start('Booking confirmed','joined')+send('welcome')+end('Check fundraising setup before any further prompts.')],
-['Solo swimmer','Confirmed joins per swimmer offered a match','Match on pace and shift preference. Only introduce swimmers after both sides agree. Exclude declined teams and pause on withdrawal.',
+start('Weekly check · changed progress before event')+send('progress','Personalised email · edit the data')+'</div><div class="jChain">'+start('Event ends · stop recruitment')+ask('Fundraising results verified?')+fork('Yes',send('report')+end('Thank the team. Stop event reminders.'),'No',end('Hold the report until the total is verified.'))],
+['Squad member','Unique confirmed joins ÷ unique team page visitors','A swimmer opens the team page. A visit alone triggers no follow-up. Only follow up once after an incomplete checkout, with the swimmer’s own channel opt-in and space available. If the team fills, show matching on the site. Never collect friends’ contact lists.',
+start('Swimmer opens the squad link')+send('invite')+ask('Has the swimmer confirmed their place?')+
+fork('Yes',go('joined','Go to welcome'), 'No',ask('Checkout still incomplete? Test 1 vs 24 hours. Check permission and capacity.')+fork('Yes',send('finish','One reminder · test eligibility')+end('Booked → welcome. Otherwise stop.', 'joined'),'No',end('No send. If full, offer matching on site.')))+'</div><div class="jChain">'+
+start('Booking confirmed · cancel recovery','joined')+send('welcome','Booking confirmation')+end('Check fundraising setup before any further prompts.')],
+['Solo swimmer','Confirmed joins per swimmer offered a match','Match on pace and shift preference. Only introduce swimmers after both sides agree. Exclude declined teams. Keep searching while the matching request remains active. Stop on withdrawal or booking.',
 start('Swimmer requests matching','match')+send('profile')+ask('Compatible squad within seven days?')+
-fork('Yes',send('found')+ask('Both sides agree?')+fork('Yes',go('squad','Join squad'),'Declined',go('match','Retry match')),
+fork('Yes',send('found')+ask('Both sides agree?')+fork('Yes',go('squad','Join squad'),'Declined',go('match','Stay in pool')),
 'No',send('waiting')+go('captain','Requests a code → captain')+end('Otherwise wait for a new match or close on request.'))],
 ['Endurance athlete','Confirmed bookings per opted-in relay guide request','Use declared training interests. As soon as the swimmer selects a route, cancel the other messages in this series.',
 start('Training group requests relay guide')+send('guide')+ask('Still undecided after three days?')+
@@ -382,7 +474,7 @@ function teamMail(report){
  ['Post-event · recruitment off','Look what you made possible, '+captain,'The last shift is over.','Thank you for bringing '+squad+' to the lake. From the first splash to the final handover, you were part of something worth sharing.','Meet the children and teachers','relay-impact']:
  !live?['Activate fundraising','One link for the whole squad','Give your swim a goal.','Set up your team page and tell friends why you’re swimming. Your team can share one link from the first donation to the last.','Explore your fundraising goal','impact']:
  raised>=target?['Celebrate · suppress reminders',squad+' reached the target!','You did it, '+captain+'!','You set a goal of '+cash(target)+' and your squad delivered. Take a moment to thank everyone who helped.','See what your swim supports','relay-impact']:
- !closed?['Recruit · places available',squad+' has room for '+open+' more','Who’s taking sunrise?','You’ve got '+n+' swimmers signed up. If each new teammate raises £150, filling the remaining '+(open===1?'place':'places')+' could help fund another '+open*10+' lessons.','Invite a teammate','message-invite']:
+ !closed?['Recruit · places available',squad+' has room for '+open+' more','Who’s taking sunrise?','You’ve got '+n+' swimmers signed up. If each new teammate raises £150, filling the remaining '+(open===1?'place':'places')+' could help fund another '+open*10+' lessons.','View my squad page','message-invite']:
  ['Fundraise · recruitment off',squad+' is ready for the lake','The crew’s all here.','You’re '+cash(target-raised)+' away from your goal. Share the story behind your swim with the people cheering you on.','Explore your impact','impact'];
  by('Rule').textContent='Selected message · '+rule;
  const bar=Math.min(pct,100);
@@ -391,25 +483,144 @@ function teamMail(report){
  '<table role="presentation" width="100%" cellspacing="0" style="background:#123b41;color:white;border-radius:14px"><tr><td style="padding:20px"><b style="color:#ffe64a">'+n+(report?' swimmers took part':closed?' swimmers · team complete':' of '+max+' swimmers registered')+'</b><br><strong style="font-size:24px">'+cash(raised)+'</strong> of '+cash(target)+' · '+pct+'%<div style="margin-top:10px;height:10px;background:#47676c;border-radius:8px"><div style="height:10px;border-radius:8px;background:#ffe64a;width:'+bar+'%"></div></div></td></tr></table>'+
  '<p>'+impact+'</p><a class="jAction" href="#'+link+'">'+label+' →</a></td></tr></table>';
 }
+function campaignCreative(id,action){
+ const escape=k=>form.elements[k].value.trim().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')||form.elements[k].defaultValue;
+ const captain=escape('captain'),squad=escape('squad');
+ const meta='<div class="jMeta"><strong>Subject · '+letters[id][0]+'</strong><br>Preview · '+extra[id]+'</div>';
+ const photo='<div class="photo" role="img" aria-label="Four friends laughing together in pink swimming caps at the lake"></div>';
+ if(id==='code')return meta+`
+ <div class="relayArt"><div class="relaySpread"><div><div class="stamp">Shepperton · 2027</div><h3>Name it. Claim it. Rally your crew.</h3></div>${photo}</div>
+ <div class="jBody">Hi ${captain},<p>Your Shepperton captain code is ready.</p>
+ <div class="relayCode"><span class="stamp">Your captain code</span><strong>WAVE27</strong></div>
+ <p>Use your code to register yourself and name your squad. We’ll set up your team page. You can debate the midnight shift later.</p>${action}</div></div>`;
+ if(id==='found')return meta+`<div class="relayArt"><div class="relayMeet"><div class="stamp">Squad finder · Suggested match</div>
+ <h3>Meet the<br>${squad}.</h3>Shepperton · Captain ${captain}
+ <div class="relayMatch"><div><span>Swim pace</span><strong>Steady</strong></div><div><span>Preferred shift</span><strong>Sunrise</strong></div></div></div>
+ <div class="jBody">Hi Jo,<p>You said you like to take your time in the water and get an early start. This squad has a sunrise shift to fill.</p>
+ <p>Interested? We’ll check with ${captain} too. We’ll only introduce you if you both agree.</p>${action}
+ <p>Prefer to keep looking? You can change your preferences or stop matching when you review the suggestion.</p></div></div>`;
+}
+const editions={
+ code:['Captain code','Captain looking at her phone by the lake'],
+ resume:['Entry reminder','Goggles and cap laid out beside a phone'],
+ share:['Recruitment kit','Friends gathered round a phone at the lake'],
+ room:['Squad support','Swimmers waving from the lake'],
+ fund:['Team fundraising','The squad standing together after a swim'],
+ progress:['Squad update','The relay campsite at dusk'],
+ report:['Finish line','The team celebrating by the water'],
+ invite:['Team invitation','Friends warming up with mugs at the lake'],
+ finish:['Saved entry','Swim kit packed for the relay'],
+ welcome:['Confirmed','A swimmer high-fiving a teammate'],
+ profile:['Squad finder','A swimmer looking across the misty lake'],
+ found:['Suggested match','Two swimmers meeting at sunrise'],
+ waiting:['Matching update','A pink cap and towel on a lakeside bench'],
+ guide:['Relay guide','Aerial view of swimmers rounding a buoy'],
+ challenge:['Club challenge','A swimmer powering through the lake'],
+ return:['Summer reunion','Friends walking by the water at sunset'],
+ reunion:['Captain reunion','Four friends laughing at the lake in pink swim caps']
+};
+function decorate(id){
+ const [label,alt]=editions[id],index=Object.keys(editions).indexOf(id);
+ const image=letter.querySelector('.photo');
+ if(!image)return;
+ image.removeAttribute('style');
+ image.setAttribute('role','img');image.setAttribute('aria-label',alt);
+ image.className='relayScene';
+ image.style.setProperty('--x',((index%4*102+1)/308*100)+'%');image.style.setProperty('--y',((Math.floor(index/4)*102+1)/308*100)+'%');
+ letter.dataset.scene=id;
+ const band=letter.querySelector('.jBand');
+ if(band)band.textContent='LEVEL WATER   /   '+label.toUpperCase();
+ const tags={
+ resume:'01  ·  Enter your code     /     02  ·  Name your team',
+ share:'Your team page is ready',
+ room:'Tell us which shifts need covering',
+ fund:'4 swimmers   ×   £150   =   40 possible lessons',
+ finish:'Entry started   →   Confirm your place',
+ welcome:'Booking confirmed   ✓',
+ profile:'Pace   /   Shift   /   Snack of choice',
+ waiting:'Keep looking   ·   Take the lead',
+ guide:'6 swimmers   ×   4 turns   =   24 hours',
+ challenge:'Swim with your club or find a squad',
+ return:'A summer to remember',
+ reunion:'One captain code. A fresh team link.'
+ };
+ const body=letter.querySelector('.jBody');
+ if(body&&tags[id]){
+ const strip=document.createElement('div');strip.className='relayStrip';strip.textContent=tags[id];
+ if(['welcome','finish','return','share'].includes(id))body.prepend(strip);
+ else body.querySelector('a').before(strip);
+ }
+}
+
+function invitation(){
+ const f=form.elements,n=f.count.valueAsNumber,max=f.places.valueAsNumber;
+ const safe=k=>f[k].value.trim().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const captain=safe('captain'),squad=safe('squad');
+ if(!captain||!squad||!f.count.validity.valid||!f.places.validity.valid||n>max){
+ by('Rule').textContent='Enter both names, 2–8 team places and a registered count from 1 to the team goal.';
+ return '<p class="jBody">Check the squad details to preview the invitation.</p>';
+ }
+ const words=['zero','one','two','three','four','five','six','seven','eight'];
+ const open=f.closed.checked?0:max-n;
+ const status=open?open+' '+(open===1?'place':'places')+' available':n===max?'Squad full':'Recruitment closed';
+ by('Rule').textContent=status+' · '+(open?'Show invitation':'Suppress recruitment and offer matching');
+ const team=/^the\s/i.test(squad)?squad:'The '+squad;
+ return `<div class="relayArt relayInvite"><div class="relayTicket">
+ <header class="stamp">${team}</header>
+ <div class="photo"></div>
+ <div class="jBody"><div class="stamp">Shepperton · Summer 2027</div>
+ <h3>${open?captain+'’s diving in for a great cause. Are you in?':status+'.'}</h3>
+ <p>${open?'We’ve got '+words[n]+(n===1?' swimmer':' swimmers')+', '+words[open]+(open===1?' space':' spaces')+' left and a great reason to go swimming.':captain+'’s squad is no longer taking new swimmers. We can help you find a squad with room.'}</p></div>
+ <div class="relayStub"><b>${n} of ${max} registered</b><a class="jAction" href="${open?'#flow-squad':'#find-your-squad'}">${open?'Join my squad':'Find your squad'}</a></div></div></div>`;
+}
+function prioritise(){
+ const q=document.getElementById('queue').elements;
+ const f=form.elements;
+ const valid=f.count.validity.valid&&f.places.validity.valid&&+f.count.value<=+f.places.value;
+ const open=valid&&!f.closed.checked&&+f.count.value<+f.places.value;
+ let winner=0;
+ const results=[];
+ const labels=['','Event time change','Squad match','Teammate update','Fundraising milestone','Summer campaign'];
+ for(let i=1;i<=5;i++){
+ if(!q['p'+i].checked)continue;
+ let result;
+ if(q.withdraw.checked)result='Suppress · no active event entry';
+ else if(i===1)result='Send now · essential update, separate from promotions';
+ else if(i===2&&!valid)result='Hold · check squad size';
+ else if(i===2&&!open)result='Suppress · no open places';
+ else if(i>=3&&!q.eligible.checked)result='Suppress · no channel permission';
+ else if(i===4&&q.done.checked)result='Suppress · duplicate milestone';
+ else if(i===4&&!f.page.checked)result='Suppress · fundraising page inactive';
+ else if(i>=3&&q.cool.checked)result='Hold · contact limit reached';
+ else if(winner)result=i===5?'Skip · a more relevant message takes priority':'Wait · recheck after P'+winner+' before sending';
+ else {winner=i;result=i===2?'Send now · requested match with an open place':i===3?'Send now · combine new joins into one squad update':i===4?'Send now · celebrate this milestone once':'Send now · no higher-priority message in the queue'}
+ results.push('<div><b>P'+i+' · '+labels[i]+'</b><span>'+result+'</span></div>');
+ }
+ document.getElementById('queueResult').innerHTML=results.join('')||'No messages due.';
+}
+document.getElementById('queue').onchange=prioritise;
+form.addEventListener('input',prioritise);
+prioritise();
 function preview(id){
  const [subject,title,first,second,cta,to]=letters[id];
  const chat=id==='invite';
  const dt=id==='finish',dynamic=id==='progress'||id==='report';
- form.hidden=!dynamic;
+ form.hidden=!dynamic&&!chat;form.classList.toggle('inviting',chat);
  form.oninput=paint;
  form.elements.page.disabled=id==='report';
  form.elements.closed.disabled=id==='report';
- if(id==='report')form.elements.page.checked=true;
+ if(id==='report'){form.elements.page.checked=true;prioritise()}
  by('Test').hidden=!dt;
  function paint(){
- const [person,state,channel]=[...by('Test').querySelectorAll('select')].map(s=>s.value);
+ const [person,status,channel,last,recovery]=[...by('Test').querySelectorAll('select')].map(s=>s.value);
+ const state=status!=='Pending'?status:recovery==='Already sent'?'Duplicate':last==='Reached'?'Capped':'Pending';
  const replace=x=>dt?x.replaceAll('Sam',person):x;
  const action='<a class="jAction" href="#'+(to==='invite'?'message-': ['impact','find-your-squad','relay-impact'].includes(to)?'':'flow-')+to+'">'+cta+' →</a>';
- const msg=dynamic?teamMail(id==='report'):dt&&state!=='Pending'?'<div class="jBody"><b>No recovery sent</b><p>'+({Booked:'Registration confirmed. Cancel the queued reminder and move to the welcome email.',Full:'Team full. Suppress the invitation and offer squad matching on the site.',Unsubscribed:'No permission. Remove the swimmer from promotional reminders.'})[state]+'</p></div>':
- dt&&channel!=='Email'?'<div class="jBody"><b>'+channel+' · 48 hours</b><div class="jBubble">'+(channel==='SMS'?person+', still up for Shepperton? Finish joining Aidan’s Dawn Dippers. Level Water · Reply STOP to opt out.':'<b>Early birds wanted</b><br>'+person+', pick up your entry for Aidan’s squad at Shepperton.')+'<p>'+action+'</p></div></div>':
- chat?'<div class="jBody"><b>Group chat · '+form.elements.captain.value.replace(/[&<>]/g,'')+'</b><div class="jBubble"><b>'+title+'</b><p>'+first+'</p><p>'+second.replace('the Dawn Dippers',()=>form.elements.squad.value.replace(/[&<>]/g,''))+'</p>'+action.replace('Aidan’s squad','the squad')+'</div></div>':
+ const msg=dynamic?teamMail(id==='report'):dt&&state!=='Pending'?'<div class="jBody"><b>No recovery sent</b><p>'+({Booked:'Registration confirmed. Cancel the queued reminder and move to the welcome email.',Full:'Team full. Show this option on the site only. <a href="#find-your-squad">Find your squad →</a>',Withdrawn:'Withdrawal recorded. Stop all recruitment for this event.',Unknown:'Hold until booking and capacity data are current.',Duplicate:'This checkout already received its one reminder.',Capped:'Hold until the channel limit clears. Recheck relevance before sending.',Unsubscribed:'No permission. Remove the swimmer from promotional reminders.'})[state]+'</p></div>':
+ dt&&channel!=='Email'?'<div class="jBody"><b>'+channel+' · Checkout reminder</b><div class="jBubble">'+(channel==='SMS'?person+', still up for Shepperton? Finish joining Aidan’s Dawn Dippers. Level Water · Reply STOP to opt out.':'<b>Early birds wanted</b><br>'+person+', pick up your entry for Aidan’s squad at Shepperton.')+'<p>'+action+'</p></div></div>':
+ chat?invitation():['code','found'].includes(id)?campaignCreative(id,action):
  '<div class="jMeta"><strong>Subject &nbsp; '+subject+'</strong><br>Preview &nbsp; '+extra[id]+'</div><div class="jBand">LEVEL WATER &nbsp; / &nbsp; WILD SWIM RELAY</div><div class="photo" style="background-position:'+(['right','right','right','left','center'][current])+' 30%"></div><div class="jBody"><div class="section-label">SHEPPERTON · SUMMER 2027</div><h3>'+title+'</h3><p>'+replace(first)+'</p><p>'+second+'</p>'+action+'</div>';
- letter.innerHTML=msg+'<div class="jMeta">Campaign sample · Actions explore the proposal. No live bookings or messages.</div>';
+ letter.innerHTML=msg+'<div class="jMeta">Campaign preview · Illustrative imagery and sample data. Links explore the proposal. No messages or bookings.</div>'; decorate(id);
  }
  by('Test').onchange=paint;
  by('Test').querySelectorAll('select').forEach(s=>s.selectedIndex=0);
