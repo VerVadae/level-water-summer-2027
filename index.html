@@ -215,14 +215,25 @@ body:has(#jMail[open]){overflow:hidden}
 .evAction p{margin:6px 0 0}
 @media(max-width:760px){.evGrid,.evRows>div{grid-template-columns:1fr;gap:8px}}
 .evPanel small{display:block;color:#e0f4ef;font-size:14px;line-height:1.5}#economics .evGrid p+p{margin-top:12px}
-#instagram{margin-top:36px;border-top:1px solid #c6d2c8;padding-top:28px;scroll-margin-top:24px}
-#ig-title{display:flex;gap:10px;align-items:center;font-size:26px;margin:0 0 18px;color:var(--navy)}
-.igPosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.igPosts article{background:white;border-radius:16px;padding:22px;color:var(--navy)}
-.igPosts small{color:#aa155d;font-size:12px;font-weight:bold;letter-spacing:.08em}
-.igPosts p{font-size:18px;line-height:1.4;margin:13px 0 0}
-.igPosts p:last-child{font-weight:bold}
-@media(max-width:800px){.igPosts{grid-template-columns:1fr}}
+#copy-studio{margin-top:38px;border-top:1px solid #c6d2c8;padding-top:30px;color:var(--navy)}
+#copy-studio h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.04em;line-height:1.08;margin:10px 0}
+#copy-studio .intro{max-width:74ch;margin:12px 0 20px}
+.chooseVoice{display:flex;gap:6px;margin-bottom:16px}
+.chooseVoice button{font:bold clamp(13px,2vw,16px) Arial;border:1px solid var(--navy);color:var(--navy);background:transparent;padding:12px clamp(7px,2vw,24px);border-radius:32px;cursor:pointer}
+.chooseVoice button[aria-pressed=true]{background:var(--navy);color:var(--yellow)}
+.voiceRow:not([hidden]){display:grid;grid-template-columns:.85fr 1fr 1.15fr;gap:16px}
+.voiceRow article{background:white;border-radius:18px;padding:clamp(17px,2vw,26px);border-top:5px solid var(--pink)}
+.voiceRow article:nth-child(2){border-color:var(--teal)}
+.voiceRow article:last-child{border-color:var(--yellow)}
+.voiceRow h4{font:bold 24px Arial;margin:0 0 7px}
+.voiceRow small{display:block;color:#00696e;font:bold 11px/1.5 Arial;letter-spacing:.06em}
+.voiceRow p,.voiceRow header,.voiceRow blockquote,.voiceRow details{margin:16px 0 0;font-size:16px;line-height:1.45}
+.voiceRow article:first-child p{font-size:19px}
+.voiceRow header,.voiceRow blockquote{background:#f2f7f5;padding:12px;border-radius:9px;font-size:14px}
+.voiceRow a,.voiceRow summary{display:block;font-weight:bold;color:#ac155f;margin-top:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#copy-studio .voiceNote{font-size:14px;margin-top:14px}
+@media(max-width:900px){.voiceRow:not([hidden]){grid-template-columns:1fr}}
+@media(max-width:370px){.chooseVoice button{font-size:12px;padding:10px 5px}}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -356,13 +367,72 @@ el('evFill').oninput=el('evSize').onchange=updateMix;updateMix();
 })();
 </script>
 <section class="creatives" id="creative"><div class="wrap"><div class="section-label">CREATIVE DIRECTION</div><h2>Three motivations.<br>One campaign.</h2><div class="rationale"><span class="section-label">THE CREATIVE RATIONALE</span><p>Swimming brings joy, adventure, community and a sense of achievement. Each advert invites swimmers to help remove the barriers that keep disabled children from experiencing the same.</p></div><div class="creative-grid"><article class="creative-card a"><div class="ad art-a"><div class="adphoto photo adventure"></div><div class="adtext"><span>ADVENTURE / SUMMER 2027</span><h3>Dive in.<br>Make waves.</h3><p>This summer, your swim could make all the difference.</p><div class="adcta">Find your next adventure ↗</div></div></div><h3>Adventure-led</h3><p>Think your squad could take the top fundraising spot?</p><a class="story-link" href="#team-results">See an example leaderboard ↓</a></article><article class="creative-card b"><div class="ad art-b"><div class="adphoto photo impact"></div><div class="adtext"><span>IMPACT / SUMMER 2027</span><h3>Where your swim ends,<br>theirs begins.</h3><p>Help more children discover the joy of swimming.</p><a class="adcta" href="#relay-impact">Make every stroke count ↓</a></div></div><h3>Impact-led</h3><p>Show how fundraising helps disabled children learn to swim.</p><a class="story-link" href="#relay-impact">Meet the children and their teachers ↓</a></article><article class="creative-card c"><div class="ad art-c"><div class="adphoto photo community"></div><div class="adtext"><span>COMMUNITY / SUMMER 2027</span><h3>Good friends.<br>A great cause.<br>Summer swim sorted.</h3><div class="adcta">Gather your squad ↗</div></div></div><h3>Community-led</h3><p>Make captain recruitment and team formation feel welcoming and achievable.</p><a class="story-link" href="#swimmer-stories">Hear from the swimmers who were there ↓</a><br><a class="story-link" href="#find-your-squad">No squad? No problem. ↓</a></article></div><p class="fine">Illustrative campaign mock-ups. Photography is conceptual, not an actual Level Water event or beneficiary. Creative CTAs shown for exploration; compare variants using a consistent registration CTA in the initial controlled test.</p>
-<div id="instagram" aria-labelledby="ig-title">
-<h3 id="ig-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg> Instagram captions</h3>
-<div class="igPosts">
-<article><small>01 / THE NIGHT SHIFT</small><p>It’s 3am. You’re standing beside a lake in a swimming costume. Whose idea was this?</p><p>Tag the friend who’d talk you into it.</p></article>
-<article><small>02 / THE CAPTAIN</small><p>Every friendship group has an organiser.</p><p>Sorry. It’s you.</p></article>
-<article><small>03 / THE SUMMER PLAN</small><p>You said you wanted to do something different this summer.</p><p>Well, here we are.</p></article>
+<div id="instagram"><div id="copy-studio">
+<div class="section-label">COPYWRITING · CHANNEL EXAMPLES</div>
+<h3>Same swim. Different conversations.</h3>
+<p class="intro">On Instagram I want someone to tag a mate. On Facebook I’d give them a plan worth sharing. In their inbox I’d pick up where they left off.</p>
+<div class="chooseVoice" role="group" aria-label="Choose a campaign theme">
+<button type="button" aria-pressed="true" aria-controls="adventure-copy">Adventure</button>
+<button type="button" aria-pressed="false" aria-controls="impact-copy">Impact</button>
+<button type="button" aria-pressed="false" aria-controls="community-copy">Community</button>
+</div>
+<div class="voiceRow" id="adventure-copy" aria-label="Adventure">
+<article><h4>Instagram</h4><small>REEL CAPTION · NIGHT SWIM</small>
+<p>It’s 3am. You’re standing beside a lake in a swimming costume. Whose idea was this?</p><p><b>Tag the friend who’d talk you into it.</b></p>
+<details><summary>Another caption to test</summary><p>You said you wanted to do something different this summer.</p><p>Well, here we are.</p></details></article>
+<article><h4>Facebook</h4><small>EVENT POST · FIRST-TIMERS</small>
+<p><b>You could spend Saturday in.<br>Or you could be swimming under the stars.</b></p>
+<p>On 19 June, we’re taking over Shepperton Lake for 24 hours. Before you ask, no, you don’t have to swim the whole thing!</p>
+<p>Get two to eight of you together and take turns swimming for an hour at a time. You’ll be helping disabled children learn to swim.</p>
+<p>Share this with your lot. Who’s calling dibs on sunrise?</p></article>
+<article><h4>Email</h4><small>RETURNING SWIMMER</small>
+<header>Subject <b>Fancy the night shift, Sam?</b><br>Preview <b>We’re back at Shepperton on 19 June.</b></header>
+<p>Hi Sam,</p><p>Did you get a swim under the stars last time, or did someone beat you to it?</p>
+<p>We’re heading back to the lake for another 24-hour relay. If there’s someone you’ve been telling about it ever since, this is your chance to bring them along.</p>
+<a href="#journeys">Get the squad back together →</a></article>
+</div>
+<div class="voiceRow" id="impact-copy" aria-label="Impact" hidden>
+<article><h4>Instagram</h4><small>CAROUSEL CAPTION · FIRSTS</small>
+<p><b>Do you remember the first time you let go of the side?</b></p>
+<p>For some of us, that was the biggest swim we ever did.</p>
+<p>Tell us who was in the water with you. 💛</p></article>
+<article><h4>Facebook</h4><small>COMMUNITY POST · LESSONS</small>
+<p>Ask a swimmer about their first length and there’s a good chance they’ll tell you about the person at the other end cheering them on.</p>
+<p>At Level Water, £15 can help fund a specialist swimming lesson for a disabled child. That could mean time with a teacher to get comfortable in the water, try floating or work towards that first length.</p>
+<p>Who taught you to swim? We’d love to hear about them.</p>
+<a href="#relay-impact">Meet the children and teachers →</a></article>
+<article><h4>Email</h4><small>FUNDRAISER · AWAITING FIRST DONATION</small>
+<header>Subject <b>Sam, who taught you to swim?</b><br>Preview <b>That’s a lovely place to start your fundraising story.</b></header>
+<p>Hi Sam,</p><p>If you’re staring at a blank fundraising page, try starting with a memory. Who was there when you swam your first length?</p>
+<p>Tell your friends why you’d love a disabled child to have that moment too. Then share your page with someone who’d be chuffed to sponsor your swim.</p>
+<a href="#impact">See what £15 could help fund →</a></article>
+</div>
+<div class="voiceRow" id="community-copy" aria-label="Community" hidden>
+<article><h4>Instagram</h4><small>STORY CAPTION · SQUAD RECRUITMENT</small>
+<p>Every friendship group has an organiser.</p><p><b>Sorry. It’s you.</b></p></article>
+<article><h4>Facebook</h4><small>GROUP POST · BUILD A SQUAD</small>
+<p><b>Give the group chat something to actually commit to.</b></p>
+<p>19–20 June. Shepperton Lake. A 24-hour swim relay to help fund specialist swimming lessons for disabled children.</p>
+<p>You can start with just two of you and bring up to eight. That leaves one very important job to sort out.</p>
+<p>You’re in charge of the squad snacks. What are you bringing?</p></article>
+<article><h4>Email</h4><small>CAPTAIN · THREE OPEN PLACES</small>
+<header>Subject <b>Five down, three to go, Sam</b><br>Preview <b>One for the group chat.</b></header>
+<p>Hi Sam,</p><p>You’ve got five swimmers in the Sunrise Squad. Any idea who’d be up for filling those last three places?</p>
+<p>Here’s one you can pop straight into the group chat.</p>
+<blockquote>We’ve got five swimmers, three spaces left and a great reason to go swimming. Who’s in?</blockquote>
+<a href="#message-invite">Get my squad invite →</a></article>
+</div>
+<p class="voiceNote">Sample copy. The name, squad and remaining places are examples. Links open the relevant part of this proposal.</p>
 </div></div>
+<script>
+(()=>{
+ const root=document.getElementById('copy-studio'), buttons=[...root.querySelectorAll('button')];
+ function choose(b){
+ buttons.forEach(btn=>{btn.setAttribute('aria-pressed',btn===b);document.getElementById(btn.getAttribute('aria-controls')).hidden=btn!==b});
+ }
+ buttons.forEach(b=>b.onclick=()=>choose(b));
+})();
+</script>
 </div></section>
 <section id="find-your-squad" aria-labelledby="solo-heading">
 <div class="wrap solo-layout">
