@@ -1,0 +1,78 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Making Waves | Shepperton in numbers</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf8ee;color:#103e43;font:17px/1.5 Arial,sans-serif;max-width:1060px;padding:3%}header,section,details{padding:clamp(18px,4vw,40px);border-radius:22px;background:white;margin:18px 0}header{background:#103e43;color:white}small,summary{font-weight:bold}header small,header a{color:#ffe64a}h1,h2{line-height:1.05;letter-spacing:-.04em;margin:15px 0}h1{font-size:clamp(36px,6vw,66px)}h2{font-size:clamp(26px,4vw,38px)}a{color:#00666c}strong{color:#b41965}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}label,select,input{display:block;width:100%;font:inherit;font-weight:bold}input,select{margin:12px 0;accent-color:#b41965;padding:6px}output{color:#b41965}#bar{display:flex;height:27px;border-radius:7px;overflow:hidden;background:#bc1967;margin:15px 0}#bar i{background:#00787a;width:50%}#bar b{background:#ffdc36}.result{font-size:1.3em;font-weight:bold}table{border-collapse:collapse;font-size:15px;width:100%}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #cedfd9}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}li{margin:9px 0}.scroll{overflow:auto}footer{text-align:center;padding:14px} @media(max-width:660px){.grid{grid-template-columns:1fr;gap:4px}body{font-size:16px}table{font-size:13px}}
+</style>
+<header><small>AIDAN McGILLAN &nbsp; / &nbsp; LEVEL WATER &nbsp; / &nbsp; SUMMER 2027</small><h1>Where could the next<br>500 come from?</h1>Shepperton is my worked example. The application brief starts with 500 swimmers and asks us to get to 1,000. <a href="https://vervadae.github.io/level-water-summer-2027/#economics">See the campaign ↗</a></header>
+<section><small>01 &nbsp; / &nbsp; RECRUITMENT</small><h2>Room for a couple more?</h2>
+<p>In <a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">2022</a>, 500 swimmers came along in 80 squads. That’s 6.25 swimmers per squad. Under the <a href="https://wsr.levelwater.org/shepperton-2027/">2027 rules</a>, each captain can bring up to seven friends.</p>
+<div class="grid"><label>Joining those 80 squads &nbsp; <output id="count"></output><input id="fill" type="range" min="0" max="140" value="140"></label>
+<label>Average swimmers per new squad<select id="size"><option>2</option><option>4</option><option value="6.25">6.25 · 2022 average</option><option value="8" selected>8 · full squad</option></select></label></div>
+<div id="bar" aria-hidden="true"><i></i><b id="more"></b></div><div id="legend"></div><div aria-live="polite" class="result" id="answer"></div>
+<p>I’d check the actual team count, which captains want more swimmers and whether the lake can safely take 1,000. Each new squad includes its captain.</p></section>
+<section><small>02 &nbsp; / &nbsp; FUNDRAISING</small><h2>What did swimmers raise?</h2>
+<div class="scroll"><table><thead><tr><th>Review</th><th>Swimmers</th><th>Raised</th><th>Per swimmer</th></tr></thead>
+<tbody><tr><td><a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">2022</a></td><td>500</td><td>Over £120,000</td><td>Over £240</td></tr><tr><td><a href="https://www.levelwater.org/stories/shepperton-2024-review">2024</a></td><td>500</td><td>Over £135,000</td><td>Over £270</td></tr><tr><td><a href="https://www.levelwater.org/stories/shepperton-wsr-2026">2026</a></td><td>Unknown</td><td>Over £90,000*</td><td>Unknown</td></tr></tbody></table></div>
+<p>*Donations were still coming in. These are lower bounds, so we can’t calculate exact growth between events.</p>
+<p>One squad raised £12,317.45 against the £80,589.38 showing on <a href="https://www.justgiving.com/campaign/shepp2026">JustGiving</a>. That’s about <strong>15.3%</strong> before Gift Aid. I’d check how many swimmers raised their first pound and what the middle swimmer raised. The event review and platform cover the same relay, so I’d keep their totals separate.</p>
+<h2>What difference would a tenner make?</h2>
+<label>Average across all 500 extra swimmers &nbsp; <output id="avg"></output><input type="range" min="0" max="300" step="10" value="150" id="amount"></label>
+<p id="gross" class="result" aria-live="polite"></p>
+The £150 starting point is the event aim. Every extra £10 on average adds £5,000 if all 500 places fill. Include zeroes in the average. This illustration excludes Gift Aid, entry fees and costs.</section>
+<details open><summary>03 &nbsp; / &nbsp; What do the group accounts tell us?</summary>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>2024</th>
+      <th>2025</th>
+      <th>Change (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Income</th>
+      <td>£1,665,564</td>
+      <td>£1,719,921</td>
+      <td>+3.3%</td>
+    </tr>
+    <tr>
+      <th>Expenditure</th>
+      <td>£1,382,603</td>
+      <td>£1,773,671</td>
+      <td>+28.3%</td>
+    </tr>
+    <tr>
+      <th>Fundraising costs</th>
+      <td>£204,603</td>
+      <td>£200,845</td>
+      <td>-1.8%</td>
+    </tr>
+    <tr>
+      <th>Marketing</th>
+      <td>£16,848</td>
+      <td>£27,237</td>
+      <td>+61.7%</td>
+    </tr>
+    <tr>
+      <th>Swimming lessons</th>
+      <td>£765,605</td>
+      <td>£995,494</td>
+      <td>+30.0%</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Marketing expense rose by £10,389. The accounts list fundraising costs separately. These lines cover the group and some sit inside total expenditure. I’d ask for Shepperton’s actual costs and bookings by channel before putting a figure on the budget.</p>
+<a href="https://find-and-update.company-information.service.gov.uk/company/08091814/filing-history/MzUyOTM5MDQwM2FkaXF6a2N4/document?format=pdf&download=0">Group accounts · year to September 2025 ↗</a></details>
+<details><summary>What I’d test first</summary><p>Randomly split eligible returning captains who want teammates into two groups. Give one group the usual support and the other an invitation with their open places filled in. Compare confirmed new teammates per captain over the same period, including captains who recruit nobody. Track first donations separately.</p></details>
+<section><small>04 &nbsp; / &nbsp; THE WORKING</small><h2>Curious how I got there?</h2><p>I’ve put the sources, calculations and checks together in a Python notebook. Open it in Google Colab and choose <b>Run all</b> to recreate the tables and charts.</p><a style="display:inline-block;padding:12px 18px;background:#103e43;color:#ffe64a;border-radius:28px;font-weight:bold" href="Shepperton-Evidence.ipynb" download>Download the notebook ↓</a></section><footer>Independent application exercise · Public figures checked December 2026</footer>
+<script>
+const get=id=>document.getElementById(id),gbp=n=>'£'+n.toLocaleString('en-GB');
+function refresh(){
+const fill=+get('fill').value,size=+get('size').value,avg=+get('amount').value,gap=500-fill;
+get('count').textContent=fill;get('more').style.width=fill/10+'%';
+get('legend').textContent='500 starting swimmers  ·  '+fill+' joining existing squads  ·  '+gap+' in new squads';
+get('answer').textContent='We’d need '+Math.ceil(gap/size)+' new captains to bring in '+gap+' swimmers.';
+get('avg').textContent=gbp(avg);get('gross').textContent='500 × '+gbp(avg)+' = '+gbp(500*avg)+' in gross donations';
+}
+document.addEventListener('input',refresh);document.addEventListener('change',refresh);refresh();
+</script></html>
