@@ -246,6 +246,26 @@ body:has(#jMail[open]){overflow:hidden}
 .briefSteps p{margin:10px 0 14px}
 .briefSteps a{margin-top:auto;font-weight:bold;color:#a21459;text-underline-offset:4px}
 @media(max-width:810px){.briefGoal{display:block;padding:18px}.briefGoal b{display:block;margin-bottom:10px}.briefSteps{grid-template-columns:1fr;gap:24px}}
+#delivery{padding-bottom:18px}
+#delivery h2{margin-bottom:12px}
+#delivery .lead{max-width:770px;margin:0 0 26px}
+#delivery details{border-top:1px solid #b6cfca}
+#delivery details:last-child{border-bottom:1px solid #b6cfca}
+#delivery summary{display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer;font-size:clamp(18px,2vw,23px);font-weight:bold;letter-spacing:-.025em;line-height:1.22;padding:21px 0;color:var(--navy)}
+#delivery summary::-webkit-details-marker{display:none}
+#delivery summary:after{content:'+';flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--navy);background:var(--yellow);font-size:24px}
+#delivery details[open] summary:after{content:'−'}
+#delivery summary:focus-visible{outline:3px solid var(--teal)}
+#delivery ol{list-style:none;counter-reset:stage;display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:0 0 24px;gap:12px}
+#delivery li{padding:20px;background:#eef7f5;border-radius:14px;counter-increment:stage}
+#delivery li:before{content:counter(stage,decimal-leading-zero);color:#a2155c;font-weight:900}
+#delivery li strong{display:block;font-size:19px;margin:6px 0}
+.deliveryBody{max-width:880px;padding-bottom:14px}
+.deliveryBody p{margin:0 0 17px}
+#delivery dt{font-weight:bold;color:#00686c}
+#delivery dd{margin:4px 0 18px}
+@media(max-width:830px){#delivery ol{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:570px){#delivery ol{grid-template-columns:1fr}}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -310,7 +330,7 @@ body:has(#jMail[open]){overflow:hidden}
 <div class="briefSteps">
 <article><h3>Where I’d start</h3><p>I’d email past swimmers, help captains fill open places and call swimming and triathlon clubs to find new captains. The pitch? Get your miles in with your mates and help fund swimming lessons for disabled children.</p><a href="#activation">See the channel plan ↓</a></article>
 <article><h3>What I’d test first</h3><p>I’d randomly split returning captains looking for teammates into two groups. One gets the usual support. The other also gets a ready-to-share invite showing how many places they’d like to fill.</p><a href="#message-invite">Try the squad invite ↓</a></article>
-<article><h3>How I’d know it worked</h3><p>After 14 days, I’d compare new teammates per captain across both groups. If the invite brings in extra swimmers at a cost we can sustain, I’d roll it out and track how many get their first donation.</p><a href="#measurement">See how I’d measure it ↓</a></article>
+<article><h3>How I’d know it worked</h3><p>After 14 days, I’d compare new teammates per captain across both groups. If the invite brings in extra swimmers at a cost we can sustain, I’d roll it out and track how many get their first donation.</p><a href="#measurement">See how I’d measure it ↓</a><a style="margin-top:8px" href="#delivery">Behind the campaign ↓</a></article>
 </div></section>
 <section class="research wrap" id="research" aria-labelledby="research-heading">
 <div class="section-label">RESEARCH &amp; INSIGHTS</div>
@@ -912,6 +932,32 @@ display(0);window.addEventListener('hashchange',follow);follow();
 <section class="email-section" id="email"><div class="wrap email-grid"><div><div class="section-label">EXAMPLE EXECUTION</div><h2>From interest<br>to action.</h2><p class="lead">A promotional email designed for a prospective team captain, with a single clear action. Follow-up messaging would depend on the actual consent and registration status.</p><div class="email-controls" role="group" aria-label="Email preview width"><button class="switch active" data-width="desktop" aria-pressed="true">Desktop</button><button class="switch" data-width="mobile" aria-pressed="false">Mobile</button></div><a class="btn secondary" href="emails/summer-campaign.html?v=faces2" target="_blank" rel="noopener">Open full email preview ↗</a><p class="fine">Illustrative email — no messages sent and no live data collected.</p></div><div class="email-device" id="email-device"><iframe src="emails/summer-campaign.html?v=faces2" title="Example promotional HTML email" loading="lazy"></iframe></div></div></section>
 <section class="wrap tech"><div class="section-label">TECHNOLOGY & INTEGRATION</div><h2>Connect the existing journey.</h2><p class="lead">I would work with the existing technology rather than introduce new platforms without a demonstrated need.</p><div class="journey"><article><small>DISCOVERY</small><h3>Meta / Google / partners</h3><p>Consistent UTM naming and campaign IDs</p></article><span>→</span><article><small>INTEREST</small><h3>Squarespace / campaign pages</h3><p>GTM + GA4 and consent-aware event tracking</p></article><span>→</span><article><small>CONVERSION</small><h3>Njuko</h3><p>Validate registration and cross-domain attribution</p></article><span>→</span><article><small>ACTIVATION</small><h3>Existing CRM</h3><p>Confirm platform and status integrations first</p></article></div><div class="callout"><strong>Example lifecycle:</strong> Captain code requested → code delivered → registration completed → team creation → teammate invitations → team registration complete → fundraising support. Review existing journeys, deduplicate records and use permitted communications rather than duplicating automations.</div></section>
 <section class="measure" id="measurement"><div class="wrap"><div class="section-label">TEST, MEASURE, OPTIMISE</div><h2>Measure what matters.</h2><div class="measure-grid"><div><h3>Follow-up experiment: creative positioning</h3><p>Run an A/B/n test of adventure, impact and community with the same event, offer, registration CTA, comparable assignment and landing journey. Set the sample size and duration from baseline data; avoid declaring winners prematurely.</p><p><strong>Hypothesis:</strong> different motivations will produce different rates of completed registrations. Rank primarily by conversion and cost, not engagement alone.</p></div><div><h3>Success measures</h3><ul><li><strong>Primary:</strong> 500 additional completed registrations, with incremental lift measured separately, and cost per incremental registration.</li><li><strong>Funnel:</strong> landing-to-lead, lead-to-captain, team completion and average team size.</li><li><strong>Commercial:</strong> ticket revenue, net contribution and fundraising achieved.</li><li><strong>Guardrails:</strong> capacity, consent, accessibility and participant experience.</li></ul></div></div><div class="callout"><strong>Before scaling:</strong> Confirm safe event capacity, baseline conversion, attribution accuracy and available budget with the team. Use a holdout or comparable baseline where feasible to estimate incremental registrations. No hypothetical budget or forecast is presented as actual performance.</div></div></section>
+<section class="wrap" id="delivery" aria-labelledby="delivery-title">
+<div class="section-label">CAMPAIGN DELIVERY</div>
+<h2 id="delivery-title">Behind the campaign</h2>
+<p class="lead">“What’s already working that you’d hate to see me change?” That’s the first thing I’d ask at handover. Then I’d get the diary out.</p>
+<details><summary>The campaign timeline</summary>
+<ol>
+<li><strong>At handover</strong>Walk through the events calendar with the team. What’s already booked, paid for or promised? Check capacity, last year’s booking pace and which emails are already running.</li>
+<li><strong>Before launch</strong>Agree the budget and booking milestones with the Fundraising Director. Brief freelancers and test the whole journey on a phone, from the first click to the confirmation email.</li>
+<li><strong>Launch week</strong>Start the captain invitation test and speak to club organisers. Match the first tracked sign-ups against confirmed bookings before committing more spend.</li>
+<li><strong>Every Monday</strong>Compare bookings with the plan across all events. On day 14, review new teammates per captain in both groups. If the result is unclear, keep testing before rolling it out.</li>
+<li><strong>Relay weekend</strong>Agree who handles swimmer updates and who covers the lake. Get the start, a midnight handover and the final lap, then give the volunteers and partners their moment too.</li>
+<li><strong>After the swim</strong>Thank everyone straight away. Reconcile costs and donations with Finance before sharing results. Record what worked and leave the next event lead a brief they can reuse.</li>
+</ol></details>
+<details><summary>Managing people, production and budget</summary>
+<div class="deliveryBody"><p><strong>One calendar across the portfolio.</strong> I’d give every release an owner, deadline and sign-off point. If two events need the same designer, a change to swimmer instructions comes before a new social advert. I’d agree what moves and tell both leads.</p>
+<p><strong>Take the midnight handover.</strong> I’d ask the photographer for a portrait shot for Stories and a wide shot for the website. We’d agree the fee, deadline, usage rights and permissions before the event. I’d file the approved images with credits and any restrictions so the next person can use them confidently.</p>
+<p><strong>What’s left to spend?</strong> I’d track what we’ve spent, what we’ve committed to and what’s still available. Each week I’d compare the expected final cost with the budget and bring any proposed changes to the Fundraising Director before committing more.</p></div></details>
+<details><summary>What I’d bring to our Monday morning meeting</summary>
+<div class="deliveryBody"><p>I’d bring one page showing confirmed swimmers against plan, average squad size, first donations, spend and the decision I need from the team. Here’s how I’d handle a few examples.</p>
+<dl>
+<dt>Click-through rate is up 18%. Bookings are flat.</dt><dd>I’d check total clicks and completed bookings by device, then try the journey myself. If mobile checkout is failing, I’d pause the affected ads and get it fixed.</dd>
+<dt>More captains, smaller squads.</dt><dd>I’d compare squads of the same age and ask how many places each captain wants to fill. A happy team of four doesn’t need four more reminders.</dd>
+<dt>Sign-ups are on track. Fundraising is behind.</dt><dd>I’d separate swimmers without a page from those still waiting for a first donation. One group might need a setup link, the other a few words for the family group chat.</dd>
+<dt>One event is nearly full. Another has space.</dt><dd>I’d check pending bookings, ease off paid recruitment for the first event and make the case for moving the remaining spend to the second if we can reach the right swimmers there.</dd>
+</dl></div></details>
+</section>
 <section class="wrap sources"><h2>Research notes</h2><ul><li><a href="https://www.levelwater.org/24hr">Level Water — Wild Swim Relays</a></li><li><a href="https://wsr.levelwater.org/shepperton-2027/">Shepperton 2027 event campaign</a> (captain model and rebooking figure)</li><li><a href="https://www.facebook.com/ads/library/">Meta Ad Library</a> and <a href="https://adstransparency.google.com/">Google Ads Transparency Center</a> (advertisements observed December 2026)</li><li><a href="https://www.similarweb.com/website/levelwater.org/">Similarweb</a> (November 2026 estimate) and <a href="https://builtwith.com/levelwater.org">BuiltWith</a> (detected technology; configuration not verified)</li></ul></section></main>
 <footer><div class="wrap footer"><div><strong>Dive in. Make waves.</strong><p>Independent marketing application concept by Aidan McGillan. Not affiliated with or endorsed by Level Water. No live registrations, payments or tracking.</p></div><a href="#top">Back to top ↑</a></div></footer><script src="js/main.js" defer></script><script>
 (() => {
