@@ -234,6 +234,18 @@ body:has(#jMail[open]){overflow:hidden}
 #copy-studio .voiceNote{font-size:14px;margin-top:14px}
 @media(max-width:900px){.voiceRow:not([hidden]){grid-template-columns:1fr}}
 @media(max-width:370px){.chooseVoice button{font-size:12px;padding:10px 5px}}
+#strategy .briefLead{max-width:810px;font-size:clamp(18px,2vw,22px);line-height:1.4;margin:14px 0 24px}
+#briefTitle{font-size:clamp(34px,4.3vw,56px);line-height:1.04;margin:0;max-width:870px;text-wrap:balance}
+.briefGoal{background:var(--navy);border-radius:18px;color:white;padding:22px 28px;display:flex;align-items:center;gap:36px}
+.briefGoal b{font-size:clamp(38px,5vw,63px);line-height:1.15;letter-spacing:-.055em;white-space:nowrap;color:var(--yellow)}
+.briefGoal strong{font-size:19px}
+.briefReader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.briefSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.briefSteps article{display:flex;flex-direction:column}
+.briefSteps h3{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.2;letter-spacing:-.025em}
+.briefSteps p{margin:10px 0 14px}
+.briefSteps a{margin-top:auto;font-weight:bold;color:#a21459;text-underline-offset:4px}
+@media(max-width:810px){.briefGoal{display:block;padding:18px}.briefGoal b{display:block;margin-bottom:10px}.briefSteps{grid-template-columns:1fr;gap:24px}}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -290,13 +302,16 @@ body:has(#jMail[open]){overflow:hidden}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="wordmark" href="#top">MAKE<span>WAVES.</span></a><nav aria-label="Main navigation"><a href="#strategy">Strategy</a><a href="#economics">Evidence</a><a href="#creative">Creative</a><a href="#activation">Activation</a><a href="#journeys">CRM</a><a href="#measurement">Measurement</a></nav><span class="author">Aidan McGillan · Campaign proposal</span></header>
 <main id="main"><section class="hero" id="top"><div class="hero-copy"><p class="eyebrow">LEVEL WATER<span class="campaign-context">SUMMER 2027 · INTEGRATED MARKETING &amp; GROWTH STRATEGY</span></p><h1>Dive in.<br><em>Make waves.</em></h1><p class="strap">This summer, your swim could make all the difference.</p><a class="btn" href="#strategy">Explore the campaign <span aria-hidden="true">↗</span></a></div><div class="hero-photo photo adventure" role="img" aria-label="Illustrative outdoor swimming scene"></div><div class="hero-curve" aria-hidden="true"></div></section>
-<section class="overview wrap" id="strategy"><div class="section-label">THE CHALLENGE</div><div class="overview-grid"><div><h2>500 more swimmers.<br>One shared purpose.</h2><p class="lead">Double completed registrations for one summer event, from 500 to 1,000 swimmers. Using Shepperton’s Wild Swim Relay as an example, I’d help teams raise more while keeping the experience enjoyable from sign-up to finish.</p></div><div class="numbers"><div><span>500</span><small>Starting point</small></div><b aria-hidden="true">→</b><div><span>1,000</span><small>Target swimmers</small></div><div class="progress"><span></span></div><small>+500 registrations · 100% growth<br>Illustrative target from the application brief</small></div></div><div class="growth-plan"><div class="section-label">THE OPPORTUNITY</div>
-<div class="growth-steps">
-<article><h3>Acquire.</h3><p>Reach new swimmers and potential captains through local swimming clubs, outdoor groups and targeted social ads.</p></article>
-<article><h3>Activate.</h3><p>Help interested swimmers finish registering. Follow up with people who requested a captain code but haven’t yet started a team.</p></article>
-<article><h3>Amplify.</h3><p>Give each squad its own page with a team code and available places. Show how much one more teammate could help their squad raise.</p></article>
-</div>
-<div class="growth-purpose"><h3>The wider impact</h3><p>More swimmers can help fund more one-to-one lessons for disabled children. After the relay, I’d share stories from the pool with each squad and invite them back next summer.</p></div></div></section>
+<section class="overview wrap" id="strategy" aria-labelledby="briefTitle">
+<div class="section-label">THE PLAN IN 60 SECONDS</div>
+<h2 id="briefTitle">How do we get another 500 people into a lake?</h2>
+<p class="briefLead">I’d start with the person who gets everyone out of the group chat and into the water. One captain can bring seven friends along.</p>
+<div class="briefGoal"><b>500 <span aria-hidden="true">→</span><span class="briefReader"> to </span> 1,000</b><div><strong>Confirmed swimmers at one summer event</strong><br>Shepperton is my worked example. First, I’d check the lake can safely take 1,000 swimmers and find out which squads want more teammates.</div></div>
+<div class="briefSteps">
+<article><h3>Where I’d start</h3><p>I’d email past swimmers, help captains fill open places and call swimming and triathlon clubs to find new captains. The pitch? Get your miles in with your mates and help fund swimming lessons for disabled children.</p><a href="#activation">See the channel plan ↓</a></article>
+<article><h3>What I’d test first</h3><p>I’d randomly split returning captains looking for teammates into two groups. One gets the usual support. The other also gets a ready-to-share invite showing how many places they’d like to fill.</p><a href="#message-invite">Try the squad invite ↓</a></article>
+<article><h3>How I’d know it worked</h3><p>After 14 days, I’d compare new teammates per captain across both groups. If the invite brings in extra swimmers at a cost we can sustain, I’d roll it out and track how many get their first donation.</p><a href="#measurement">See how I’d measure it ↓</a></article>
+</div></section>
 <section class="research wrap" id="research" aria-labelledby="research-heading">
 <div class="section-label">RESEARCH &amp; INSIGHTS</div>
 <h2 id="research-heading">Understanding the opportunity.</h2>
