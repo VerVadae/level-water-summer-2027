@@ -273,6 +273,18 @@ body:has(#jMail[open]){overflow:hidden}
 #top .aside-line{margin-top:9px;font-style:italic}
 @media(max-width:900px){#top .hero-copy{padding:40px 3.5vw 40px 5vw}}
 @media(max-width:640px){#top .hero-copy{padding:34px 6vw}#top .eyebrow{font-size:10px;letter-spacing:1px}}
+#research-notes h2{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+#research-notes p,#research-notes li{max-width:85ch;line-height:1.55;font-size:16px}
+#research-notes p{margin-bottom:22px}
+#research-notes details{border-top:1px solid #bfd6d2}
+#research-notes summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:bold;color:var(--navy);padding:16px 0;font-size:18px}
+#research-notes summary::-webkit-details-marker{display:none}
+#research-notes summary:after{content:'+';font-size:24px;color:var(--teal)}
+#research-notes details[open] summary:after{content:'−'}
+#research-notes summary:focus-visible{outline:3px solid var(--teal)}
+#research-notes ul{padding:0 0 6px 20px;margin:0}
+#research-notes li{margin:0 0 12px}
+#research-notes a{color:#00676a;font-weight:bold;text-underline-offset:3px}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -346,7 +358,7 @@ body:has(#jMail[open]){overflow:hidden}
 <div class="insights">
 <article><div class="datum">76%</div><h3>Returning captains</h3><p>Level Water reports that 76% of Shepperton captains have already rebooked. That figure applies to captains alone. I’d check how many are included in our starting figure and ask what would help them bring another swimmer.</p><small><a href="https://wsr.levelwater.org/shepperton-2027/">Shepperton 2027 event page ↗</a></small></article>
 <article><div class="datum">≈60%</div><h3>Organic search</h3><p>Similarweb estimates that organic search brought in around 60% of visits to Level Water’s website in November 2026. I’d check which searches led to event registrations, since the site also serves families looking for lessons.</p><small><a href="https://www.similarweb.com/website/levelwater.org/">Similarweb site-wide estimate ↗</a></small></article>
-<article><div class="datum">Meta + Google</div><h3>Existing campaigns</h3><p>Meta ads promote the captain offer, while Google Ad Grants supports event discovery. I’d compare how many captains each channel brings in and how many teammates subsequently join them.</p><small><a href="https://www.facebook.com/ads/library/">Meta Ad Library ↗</a> · <a href="https://adstransparency.google.com/">Google Ads Transparency Center ↗</a></small></article>
+<article><div class="datum">Meta + Google</div><h3>Paid social and search</h3><p>I’d check how the captain offer is performing on Meta and whether Google Ad Grants is available for event searches. I’d compare how many captains each channel brings in and how many teammates subsequently join them.</p><small><a href="https://www.facebook.com/ads/library/">Meta Ad Library ↗</a> · <a href="https://adstransparency.google.com/">Google Ads Transparency Center ↗</a></small></article>
 </div>
 <div class="growth-plan"><h3>What I’d check with the team</h3>
 <p class="lead">First, I’d confirm the venue can accommodate 1,000 swimmers and compare bookings with the same point last year. That gives us a baseline for how many registrations we’d expect without changing the campaign.</p>
@@ -965,7 +977,33 @@ display(0);window.addEventListener('hashchange',follow);follow();
 <dt>One event is nearly full. Another has space.</dt><dd>I’d check pending bookings, ease off paid recruitment for the first event and make the case for moving the remaining spend to the second if we can reach the right swimmers there.</dd>
 </dl></div></details>
 </section>
-<section class="wrap sources"><h2>Research notes</h2><ul><li><a href="https://www.levelwater.org/24hr">Level Water — Wild Swim Relays</a></li><li><a href="https://wsr.levelwater.org/shepperton-2027/">Shepperton 2027 event campaign</a> (captain model and rebooking figure)</li><li><a href="https://www.facebook.com/ads/library/">Meta Ad Library</a> and <a href="https://adstransparency.google.com/">Google Ads Transparency Center</a> (advertisements observed December 2026)</li><li><a href="https://www.similarweb.com/website/levelwater.org/">Similarweb</a> (November 2026 estimate) and <a href="https://builtwith.com/levelwater.org">BuiltWith</a> (detected technology; configuration not verified)</li></ul></section></main>
+<section class="wrap sources" id="research-notes" aria-labelledby="notes-title">
+<div class="section-label">SOURCES &amp; WORKING</div>
+<h2 id="notes-title">Research notes</h2>
+<p>I’ve used Shepperton as a worked example. The challenge to go from 500 to 1,000 swimmers comes from the application brief. The <a href="evidence.html" target="_blank" rel="noopener">dashboard</a> shows how I’ve used the figures below.</p>
+<details><summary>The relay and the captain offer</summary><ul>
+<li><a href="https://www.levelwater.org/24hr">Wild Swim Relays</a> · How the 24-hour relay works.</li>
+<li><a href="https://wsr.levelwater.org/shepperton-2027/">Shepperton 2027</a> · Squads of two to eight, ticket prices, the £150 fundraising aim and the 76% rebooking figure. That percentage applies to captains only.</li>
+<li><a href="https://www.levelwater.org/fundraiser-hub">Fundraiser Hub</a> · The support already available to swimmers. I’d build on this when helping someone get their first donation.</li></ul></details>
+<details><summary>Past swims and fundraising</summary><ul>
+<li><a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">Shepperton 2022</a> · 500 swimmers across 80 teams raised over £120,000. That’s where the 6.25 swimmers per squad in my calculator comes from.</li>
+<li><a href="https://www.levelwater.org/stories/shepperton-2024-review">Shepperton 2024</a> · 500 swimmers raised over £135,000. Both reviews give a minimum figure, so we can’t tell exactly how much fundraising changed.</li>
+<li><a href="https://www.levelwater.org/stories/shepperton-wsr-2026">Shepperton 2026</a> · Over £90,000 when the story was published, with donations still coming in. Level Water’s £15 per lesson is the basis of the squad calculator.</li>
+<li><a href="https://www.justgiving.com/campaign/shepp2026">JustGiving · Shepperton 2026</a> · One team raised £12,317.45 against £80,589.38 displayed in December 2026. Gift Aid was shown separately. Adding this page to the event total would risk counting donations twice.</li></ul></details>
+<details><summary>Stories from the pool</summary><ul>
+<li><a href="https://www.levelwater.org/stories/whencanigoswimming">Emilia and Steph</a> · Looking forward to the next lesson and learning to swim without floats.</li>
+<li><a href="https://www.levelwater.org/stories/a-sibling-swim-team">Noah, Nellie and Cheryl</a> · How watching her brother helped Nellie take to the water.</li>
+<li><a href="https://www.levelwater.org/stories/swimming-teacher-extraordinaire">Gwyn Jones</a> · A swimming teacher’s perspective on helping children swim independently.</li></ul>
+<p>These stories and quotations come from Level Water. The campaign mock-ups use illustrative photography.</p></details>
+<details><summary>Accounts and calculations</summary><ul>
+<li><a href="https://find-and-update.company-information.service.gov.uk/company/08091814/filing-history">Companies House · Level Water filings</a> · <a href="https://find-and-update.company-information.service.gov.uk/company/08091814/filing-history/MzUyOTM5MDQwM2FkaXF6a2N4/document?format=pdf&amp;download=0">2025 group accounts (PDF)</a>, printed pages 11, 19 and 20. The accounts include the previous year for comparison.</li>
+<li><a href="https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/5034275">Charity Commission · 1151510</a> · Charity-wide reporting. The £27,237 marketing expense in the group accounts doesn’t tell us how much was spent advertising Shepperton.</li>
+<li><a href="Shepperton-Evidence.ipynb" download>Download my Python notebook</a> · Sources, calculations and checks behind the dashboard. The team sizes and donation scenarios are examples.</li></ul></details>
+<details><summary>Advertising, search and technology</summary><ul>
+<li><a href="https://www.facebook.com/ads/library/">Meta Ad Library</a> and <a href="https://adstransparency.google.com/">Google Ads Transparency Center</a> · Tools for reviewing creative and offers. The listings change and don’t tell me which ads brought in swimmers or whether Google Ad Grants funded them.</li>
+<li><a href="https://www.similarweb.com/website/levelwater.org/">Similarweb</a> · November 2026 estimate for the whole website. Someone searching for lessons and someone looking for a relay can both land here.</li>
+<li><a href="https://builtwith.com/levelwater.org">BuiltWith</a> · A starting point for checking the technology. I’d confirm the booking, analytics and CRM setup with the team before changing anything.</li></ul></details>
+</section></main>
 <footer><div class="wrap footer"><div><strong>Dive in. Make waves.</strong><p>Independent marketing application concept by Aidan McGillan. Not affiliated with or endorsed by Level Water. No live registrations, payments or tracking.</p></div><a href="#top">Back to top ↑</a></div></footer><script src="js/main.js" defer></script><script>
 (() => {
   const get = id => document.getElementById(id);
