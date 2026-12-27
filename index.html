@@ -222,6 +222,16 @@ body:has(#jMail[open]){overflow:hidden}
 .acRisk{background:var(--cream);padding:20px 24px;border-left:5px solid var(--yellow);margin:12px 0 22px}
 .acRisk p{margin:6px 0}
 @media(max-width:900px){.acGrid{grid-template-columns:1fr}#activation summary>span:first-child{width:100%}}
+
+#budget{background:var(--cream);padding:clamp(16px,3vw,32px);border-radius:18px;margin:24px 0;scroll-margin-top:32px}
+#budget h3{font-size:clamp(25px,3vw,38px);margin:10px 0;line-height:1.12}
+#budgetCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#budgetCards div{background:white;border-radius:12px;padding:17px;display:grid;gap:6px;align-content:start}
+#budgetCards b{color:var(--teal);font-size:22px}
+#budget li{margin-bottom:8px}
+#budgetCheck{border-left:5px solid var(--yellow);padding:4px 18px;margin:18px 0;background:#fffced}
+#budgetCheck p{margin:9px 0}
+@media(max-width:760px){#budgetCards{grid-template-columns:1fr}}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -772,7 +782,7 @@ display(0);window.addEventListener('hashchange',follow);follow();
 <h2 id="econTitle">What would 500 more swimmers mean?</h2>
 <p class="lead">I’d first check how many places we can offer and how many people are likely to book anyway. Then I’d compare the extra income each channel could generate against what it costs.</p>
 <p><b>Illustrative plan for Shepperton.</b> The starting 500 and target of 1,000 come from the brief. The scenarios use sample data. Capacity, costs and marketing results need internal validation.</p>
-<div id="modelBox">
+<p><a href="#budget">See how I’d stage the budget ↓</a></p><div id="modelBox">
 <div id="modelTabs" role="group" aria-label="Scenario"><button type="button">Conservative</button><button type="button" aria-pressed="true">Working</button><button type="button">Ambitious</button></div>
 <p id="caseNote"></p>
 <div id="numbers" aria-live="polite"></div>
@@ -787,17 +797,36 @@ display(0);window.addEventListener('hashchange',follow);follow();
 <label>Return target <output></output><input name="target" type="range" min="1" max="12" value="5"></label>
 <button type="reset">Reset assumptions</button>
 </form>
-<div class="waReport">
+<div id="budgetCheck" aria-live="polite"></div><div class="waReport">
 <div><h3>Where would I invest?</h3><p>Estimated contribution per £1 of marketing, before shared costs. Each bar shows one acquisition channel.</p><div id="waBars"></div></div>
 <div><h3>What’s left for the charity?</h3><div id="waBridge"></div><p id="waVerdict"></p></div>
 </div>
 <details><summary>Adjust channel volumes, spend and fundraising</summary>
 <p>Each swimmer counts once. Enter expected new bookings and the bookings likely without this campaign for each audience. Adjust the channel spend separately. Higher spending alone doesn’t create new demand.</p>
 <div id="waRows"></div></details>
+<aside id="budget" aria-labelledby="budgetTitle">
+<div class="section-label">MY PROPOSAL · ILLUSTRATIVE COSTS</div>
+<h3 id="budgetTitle">What would I spend first?</h3>
+<p>I’d ask for up to <strong>£1,300</strong> to test three ways of filling squads. Before committing, I’d check safe capacity, available staff time and the event budget with the Fundraising Director.</p>
+<div id="budgetCards"></div>
+<p id="budgetRule"></p>
+<details><summary>How I built the £7,100 working scenario</summary>
+<p>These are planning allowances. I’ve used £25 an hour to put a value on extra staff or freelance time. I’d replace it with actual rates, check what’s already covered by salaries and get quotes before committing cash.</p>
+<ul>
+<li><b>£600 for previous swimmers.</b> Two rounds of 12 hours for audience checks, email build and reporting.</li>
+<li><b>£800 for captains.</b> Two rounds of 16 hours to build and test invitations, then help captains fill places.</li>
+<li><b>£1,200 for clubs.</b> Two groups of eight clubs at three hours per club for outreach and follow-up.</li>
+<li><b>£1,200 for employers.</b> Up to 12 employers at four hours each, released in batches after checking interest.</li>
+<li><b>£2,250 for paid social.</b> Three creative approaches at £25 a day each for up to 30 days. I’d review the first £450 after six days and allow time for bookings to come through.</li>
+<li><b>£1,050 for a creator.</b> An illustrative £750 fee plus 12 hours of coordination. I’d negotiate the fee before booking.</li>
+</ul>
+<p>The first £1,300 is included in the £7,100. I’d hold back £5,800. That includes a second £1,300 for the first three channels, £1,200 for employers and £3,300 for paid social and a creator. I’d only release more where the evidence supports it.</p>
+<p>For scale, £7,100 is about 26% of the £27,237 marketing expense in the <a href="https://find-and-update.company-information.service.gov.uk/company/08091814/filing-history">2025 group accounts</a>. Those accounts list fundraising costs separately. This comparison tells me to check affordability with the team. It can’t tell me what’s available for one event.</p>
+</details></aside>
 <details><summary>How I’d validate the numbers</summary>
 <p>The <a href="https://wsr.levelwater.org/shepperton-2027/">2027 ticket ladder</a> runs from a £5 captain code to a £60 final ticket. My illustrative mix of 10%, 35%, 30%, 20% and 5% at £5, £20, £30, £45 and £60 yields £28.50 per booking. I’d update the mix as each sales window closes. New teams close on 15 May.</p>
 <p>Fundraising equals estimated extra swimmers × active share × net amount per active fundraiser. Gift Aid is excluded. The £150 fundraising aim is a target. The <a href="https://www.levelwater.org/stories/shepperton-2024-review">2024 event review</a> gives historical context, while the <a href="https://www.justgiving.com/campaign/shepp2026">2026 JustGiving page</a> separates donations from Gift Aid.</p>
-<p>Delivery starts at an assumed £35 per extra swimmer. I subtract shared costs before calculating the event return. A 5× result means £5 before marketing or £4 after spending £1. The <a href="https://find-and-update.company-information.service.gov.uk/company/08091814/filing-history">2025 accounts</a> report £27,237 in marketing expense across the charity. They do not give us an event advertising budget.</p>
+<p>Delivery starts at an assumed £35 per extra swimmer. I subtract shared costs before calculating the event return. A 5× result means £5 before marketing or £4 after spending £1. I’d agree that target with the Fundraising Director before testing.</p>
 <p>When demand exceeds capacity I allocate places proportionally across sources. I’d test the baseline using holdouts and comparable booking windows, and reconcile confirmed swimmers by participant and event ID. A full venue may simply shift bookings between channels.</p>
 <p><a href="https://www.levelwater.org/stories/shepperton-wsr-2026">£15 per lesson</a> gives an illustrative equivalent if all the positive net contribution funded lessons. Actual allocation and delivery depend on programme capacity.</p>
 </details>
@@ -829,7 +858,7 @@ function draw(){
  const [volume,yieldFactor]=[[.75,.8],[1,1],[1.2,1.15]][active];
  $('caseNote').textContent='Demand at '+Math.round(100*volume)+'% of plan · Fundraising per active swimmer at '+Math.round(100*yieldFactor*pct)/100+'% of plan · Starting point 500';
  if($('waRows').querySelector(':invalid')){
- $('numbers').textContent='Check channel inputs.';
+ $('numbers').textContent='Check channel inputs.'; for(const id of ['budgetCheck','budgetCards','budgetRule','acExposure','acCase','ac0','ac1','ac2','ac3','ac4','ac5'])$(id).textContent='Check channel inputs.';
  for(let id of ['waBridge','waVerdict','waBars','barNote'])$(id).textContent='';
  document.querySelectorAll('#economics .splitBar div').forEach(n=>n.style.width='0%');return;}
  const data=[...$('waRows').children].map(row=>[...row.querySelectorAll('input')].map(el=>+el.value));
@@ -843,6 +872,15 @@ function draw(){
  $('barNote').textContent=fmt(sum(accepted))+' new bookings · '+fmt(sum(baseline))+' expected anyway · '+fmt(n)+' attributed to the campaign · '+(t>=1000?'Goal reached':fmt(1000-t)+' short of goal')+' · '+fmt(sum(demand)-sum(accepted))+' above capacity';
  const ret=data.map((r,i)=>r[2]?(funds[i]+lift[i]*(28.5-35-extra))/r[2]:null);
 
+ const per=data.map(r=>28.5+r[3]/100*r[4]*yieldFactor*pct/100-35-extra);
+ const caps=per.map((v,i)=>Math.max(0,Math.floor(v*lift[i]/target+1e-8)));
+ const allowed=Math.max(0,Math.floor(pre/target+1e-8));
+ $('budgetCheck').innerHTML='<p><b>'+money(spend)+' modelled spend · '+money(allowed)+' maximum at '+target+'×</b></p><p>At the selected booking and fundraising levels, '+money(pre)+' before marketing divided by '+target+' gives the event spending limit, rounded down to whole pounds. '+(pre<=0?'No positive spend meets this target.':spend>allowed?'I’d revisit the plan before committing.':'I’d still check each channel separately.')+'</p><p>At the current lift, paid social supports up to <b>'+money(caps[3])+'</b> and the creator pilot <b>'+money(caps[4])+'</b> before shared costs. Lower spend could also mean fewer bookings. I’d revise both together.</p>';
+ $('budgetCards').innerHTML=[300,400,600].map((cost,i)=>{
+ const need=per[i]>0?Math.ceil(cost*target/per[i]-1e-9):null;
+ return '<div><strong>'+inputs[i][0]+'</strong><b>'+money(cost)+' · '+cost/25+' hours</b><span>'+(need===null?'No positive contribution per swimmer':need>limit-500?'Too few places to reach target':need+' extra swimmers needed at '+target+'×')+'</span></div>';
+ }).join('');
+ $('budgetRule').textContent='The test costs stay fixed. The thresholds use the selected fundraising, delivery cost and return target, before shared costs. I’d compare each group with a similar group held back over the same booking window. I’d only repeat a test if the extra confirmed swimmers cover the threshold, fundraising is on track and places remain. The full forecast assumes all six channels run.';
  $('acCase').textContent='Illustrative forecast · '+tabs[active].textContent+' · '+target+'× target';
  ret.forEach((v,i)=>{
  const el=$('ac'+i);
