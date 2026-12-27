@@ -214,6 +214,7 @@ body:has(#jMail[open]){overflow:hidden}
 .evAction{background:var(--cream);border-left:5px solid var(--yellow);margin:24px 0;padding:20px}
 .evAction p{margin:6px 0 0}
 @media(max-width:760px){.evGrid,.evRows>div{grid-template-columns:1fr;gap:8px}}
+.evPanel small{display:block;color:#e0f4ef;font-size:14px;line-height:1.5}#economics .evGrid p+p{margin-top:12px}
 </style><style>
 .story-link{display:inline-block;color:#00646b;font-size:15px;font-weight:700;text-underline-offset:4px;margin-top:12px}
 .relay-proof{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:start;border-top:1px solid var(--line)}
@@ -295,23 +296,24 @@ body:has(#jMail[open]){overflow:hidden}
 </div></div></section>
 <section class="wrap" id="economics" aria-labelledby="econTitle">
 <div class="section-label">SHEPPERTON · THE PUBLISHED EVIDENCE</div>
-<h2 id="econTitle">Can the next 500 fit into existing squads?</h2>
-<p class="lead">I’d start by asking captains how many more swimmers they actually want. The answer tells me how much of the job is filling places and how much is finding new captains.</p>
+<h2 id="econTitle">Can we get there with our existing squads?</h2>
+<p class="lead">In <a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">2022, 500 swimmers took to the water at Shepperton across 80 teams</a>. That’s just over six swimmers per squad.</p>
 <div class="evPanel">
 <div class="evGrid"><div>
-<h3>What happened in 2022?</h3>
-<p><a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">Level Water recorded 500 swimmers in 80 teams</a>. That works out at <b>6.25 swimmers per team</b>. The <a href="https://wsr.levelwater.org/shepperton-2027/">2027 relay allows two to eight</a>.</p>
-<p>If the brief’s first 500 swimmers were spread across those same 80 teams, even filling every team to eight would only add 140. We’d still need 360 swimmers in at least 45 new teams.</p></div>
-<div><h3>Try a different team mix</h3>
-<label for="evFill">Extra swimmers joining those 80 teams <output id="evCount"></output></label>
+<h3>Room for a couple more?</h3>
+<p>Under the <a href="https://wsr.levelwater.org/shepperton-2027/">2027 rules</a>, each squad can have up to eight swimmers. Even if we filled all 80 squads, we’d have 640 swimmers. That still leaves us 360 short of 1,000.</p>
+<p>One captain could bring seven friends along. If every new captain did that, we’d need at least <b>45 new captains</b>.</p>
+<p>So where would I find them? I’d start with the people already getting their mates together for a swim every weekend.</p></div>
+<div><h3>How many captains would we need?</h3>
+<label for="evFill">How many more swimmers join the 80 squads? <output id="evCount"></output></label>
 <input type="range" min="0" max="140" value="140" id="evFill">
-<label for="evSize">Average size of each new team</label>
-<select id="evSize"><option value="2">2 swimmers</option><option value="4">4 swimmers</option><option value="6.25">6.25 · 2022 average</option><option value="8" selected>8 · full team</option></select>
+<label for="evSize">How big is each new squad on average?</label>
+<select id="evSize"><option value="2">2 swimmers</option><option value="4">4 swimmers</option><option value="6.25">6.25 · 2022 average</option><option value="8" selected>8 · full squad</option></select>
 </div></div>
 <div class="evTrack" aria-hidden="true"><i></i><i id="evPart"></i><i></i></div>
 <div class="evLegend"><span>500 starting swimmers</span><span id="evAdd"></span><span id="evGap"></span></div>
 <p id="evAnswer" aria-live="polite"></p>
-<small>Historical illustration using the application target of 1,000. The current squad count, willingness to grow and safe event capacity all need checking. Team counts round up.</small>
+<small>I’ve used the 2022 squads as an example. I’d check how many squads we have this year, which ones want more swimmers and whether the lake can safely accommodate 1,000.</small>
 </div>
 <h3 class="evHead">What have past swims raised?</h3>
 <p>Two Shepperton reports give us both a headcount and a fundraising total. Dividing one by the other gives us a rough benchmark across everyone who swam, including people who raised nothing.</p>
@@ -337,9 +339,9 @@ function updateMix(){
  const filled=+el('evFill').value,gap=500-filled,size=+el('evSize').value;
  el('evCount').textContent=filled;
  el('evPart').style.width=filled/10+'%';
- el('evAdd').textContent=filled+' joining existing teams';
- el('evGap').textContent=gap+' in new teams';
- el('evAnswer').textContent=gap+' swimmers ÷ '+size+' per team → '+Math.ceil(gap/size)+' new teams to recruit';
+ el('evAdd').textContent=filled+' joining existing squads';
+ el('evGap').textContent=gap+' in new squads';
+ el('evAnswer').textContent='We’d need '+Math.ceil(gap/size)+' new captains to bring in '+gap+' swimmers, including the captains.';
 }
 el('evFill').oninput=el('evSize').onchange=updateMix;updateMix();
 })();
