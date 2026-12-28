@@ -350,7 +350,7 @@ body:has(#jMail[open]){overflow:hidden}
 #my-thinking .cap-challenge p{font-size:17px;line-height:1.6;margin:14px 0}
 .cap-challenge blockquote{background:var(--navy);color:white;font-size:clamp(18px,2vw,23px);line-height:1.4;padding:24px;margin:18px 0;border-radius:16px}.cap-challenge blockquote a{display:inline-block;color:var(--yellow);font-size:16px;font-weight:bold;margin-top:12px}
 .cap-story details p+p{margin-top:-12px}
-</style></head>
+</style><style>#jLetter .jBand{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:right;font-size:12px;line-height:1.25}#jLetter .jBand .lwEmailMark{flex:none}</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="wordmark" href="#top">MAKE<span>WAVES.</span></a><nav aria-label="Main navigation"><a href="#strategy">Strategy</a><a href="#economics">Evidence</a><a href="#creative">Creative</a><a href="#activation">Activation</a><a href="#journeys">CRM</a><a href="#measurement">Measurement</a><a href="#my-thinking">My thinking</a></nav><span class="author">Aidan McGillan · Campaign proposal</span></header>
 <main id="main"><section class="hero" id="top"><div class="hero-copy"><p class="eyebrow">AIDAN McGILLAN · MARKETING MANAGER APPLICATION</p><p class="interim">Your interim Marketing Manager?</p><h1>I’m ready to<br>dive in.<br><em>And make waves.</em></h1><p class="strap">You asked how I’d get another 500 people into a lake this summer.</p><p class="aside-line">I got a little carried away.</p><a class="btn" href="#strategy">Explore my approach <span aria-hidden="true">↗︎</span></a></div><div class="hero-photo photo adventure" role="img" aria-label="Illustrative outdoor swimming scene"></div><div class="hero-curve" aria-hidden="true"></div></section>
 <section class="overview wrap" id="strategy" aria-labelledby="briefTitle">
@@ -452,7 +452,7 @@ el('evFill').oninput=el('evSize').onchange=updateMix;updateMix();
 <p>Get two to eight of you together and take turns swimming for an hour at a time. You’ll be helping disabled children learn to swim.</p>
 <p>Share this with your lot. Who’s calling dibs on sunrise?</p></article>
 <article><h4>Email</h4><small>RETURNING SWIMMER</small>
-<header>Subject <b>Fancy the night shift, Sam?</b><br>Preview <b>We’re back at Shepperton on 19 June.</b></header>
+<header>From <b>Level Water</b><br>Subject <b>Fancy the night shift, Sam?</b><br>Preview <b>We’re back at Shepperton on 19 June.</b></header>
 <p>Hi Sam,</p><p>Did you get a swim under the stars last time, or did someone beat you to it?</p>
 <p>We’re heading back to the lake for another 24-hour relay. If there’s someone you’ve been telling about it ever since, this is your chance to bring them along.</p>
 <a href="#journeys">Get the squad back together →</a></article>
@@ -468,7 +468,7 @@ el('evFill').oninput=el('evSize').onchange=updateMix;updateMix();
 <p>Who taught you to swim? We’d love to hear about them.</p>
 <a href="#relay-impact">Meet the children and teachers →</a></article>
 <article><h4>Email</h4><small>FUNDRAISER · AWAITING FIRST DONATION</small>
-<header>Subject <b>Sam, who taught you to swim?</b><br>Preview <b>That’s a lovely place to start your fundraising story.</b></header>
+<header>From <b>Level Water</b><br>Subject <b>Sam, who taught you to swim?</b><br>Preview <b>That’s a lovely place to start your fundraising story.</b></header>
 <p>Hi Sam,</p><p>If you’re staring at a blank fundraising page, try starting with a memory. Who was there when you swam your first length?</p>
 <p>Tell your friends why you’d love a disabled child to have that moment too. Then share your page with someone who’d be chuffed to sponsor your swim.</p>
 <a href="#impact">See what £15 could help fund →</a></article>
@@ -482,7 +482,7 @@ el('evFill').oninput=el('evSize').onchange=updateMix;updateMix();
 <p>You can start with just two of you and bring up to eight. That leaves one very important job to sort out.</p>
 <p>You’re in charge of the squad snacks. What are you bringing?</p></article>
 <article><h4>Email</h4><small>CAPTAIN · THREE OPEN PLACES</small>
-<header>Subject <b>Five down, three to go, Sam</b><br>Preview <b>One for the group chat.</b></header>
+<header>From <b>Level Water</b><br>Subject <b>Five down, three to go, Sam</b><br>Preview <b>One for the group chat.</b></header>
 <p>Hi Sam,</p><p>You’ve got five swimmers in the Sunrise Squad. Any idea who’d be up for filling those last three places?</p>
 <p>Here’s one you can pop straight into the group chat.</p>
 <blockquote>We’ve got five swimmers, three spaces left and a great reason to go swimming. Who’s in?</blockquote>
@@ -793,7 +793,7 @@ function teamMail(report){
 function campaignCreative(id,action){
  const escape=k=>form.elements[k].value.trim().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')||form.elements[k].defaultValue;
  const captain=escape('captain'),squad=escape('squad');
- const meta='<div class="jMeta"><strong>Subject · '+letters[id][0]+'</strong><br>Preview · '+extra[id]+'</div>';
+ const meta='<div class="jMeta"><strong>Subject · '+letters[id][0]+'</strong><br>Preview · '+extra[id]+'</div><div class="jBand"></div>';
  const photo='<div class="photo" role="img" aria-label="Four friends laughing together in pink swimming caps at the lake"></div>';
  if(id==='code')return meta+`
  <div class="relayArt"><div class="relaySpread"><div><div class="stamp">Shepperton · 2027</div><h3>Name it. Claim it. Rally your crew.</h3></div>${photo}</div>
@@ -836,7 +836,9 @@ function decorate(id){
  image.style.setProperty('--x',((index%4*102+1)/308*100)+'%');image.style.setProperty('--y',((Math.floor(index/4)*102+1)/308*100)+'%');
  letter.dataset.scene=id;
  const band=letter.querySelector('.jBand');
- if(band)band.textContent='LEVEL WATER   /   '+label.toUpperCase();
+ if(band){
+ band.innerHTML='<span class="lwEmailMark" style="display:inline-block;font:italic 1000 21px/0.86 Arial,Helvetica,sans-serif;letter-spacing:-1px;text-align:left;white-space:nowrap">LEVEL<br>WATER</span><span>'+label.toUpperCase()+'</span>';
+}
  const tags={
 
  share:'Your team page is ready',
@@ -960,7 +962,7 @@ modal.onclose=()=>{
 display(0);window.addEventListener('hashchange',follow);follow();
 })();
 </script>
-<section class="email-section" id="email"><div class="wrap email-grid"><div><div class="section-label">EXAMPLE EXECUTION</div><h2>From interest<br>to action.</h2><p class="lead">A promotional email designed for a prospective team captain, with a single clear action. Follow-up messaging would depend on the actual consent and registration status.</p><div class="email-controls" role="group" aria-label="Email preview width"><button class="switch active" data-width="desktop" aria-pressed="true">Desktop</button><button class="switch" data-width="mobile" aria-pressed="false">Mobile</button></div><a class="btn secondary" href="emails/summer-campaign.html?v=faces2" target="_blank" rel="noopener">Open full email preview ↗</a><p class="fine">Illustrative email — no messages sent and no live data collected.</p></div><div class="email-device" id="email-device"><iframe src="emails/summer-campaign.html?v=faces2" title="Example promotional HTML email" loading="lazy"></iframe></div></div></section>
+<section class="email-section" id="email"><div class="wrap email-grid"><div><div class="section-label">EXAMPLE EXECUTION</div><h2>From interest<br>to action.</h2><p class="lead">A promotional email designed for a prospective team captain, with a single clear action. Follow-up messaging would depend on the actual consent and registration status.</p><div class="email-controls" role="group" aria-label="Email preview width"><button class="switch active" data-width="desktop" aria-pressed="true">Desktop</button><button class="switch" data-width="mobile" aria-pressed="false">Mobile</button></div><a class="btn secondary" href="emails/summer-campaign.html?v=levelwater3" target="_blank" rel="noopener">Open full email preview ↗</a><p class="fine">Illustrative email — no messages sent and no live data collected.</p></div><div class="email-device" id="email-device"><iframe src="emails/summer-campaign.html?v=levelwater3" title="Example promotional HTML email" loading="lazy"></iframe></div></div></section>
 <section class="wrap tech"><div class="section-label">TECHNOLOGY & INTEGRATION</div><h2>Connect the existing journey.</h2><p class="lead">I would work with the existing technology rather than introduce new platforms without a demonstrated need.</p><div class="journey"><article><small>DISCOVERY</small><h3>Meta / Google / partners</h3><p>Consistent UTM naming and campaign IDs</p></article><span>→</span><article><small>INTEREST</small><h3>Squarespace / campaign pages</h3><p>GTM + GA4 and consent-aware event tracking</p></article><span>→</span><article><small>CONVERSION</small><h3>Njuko</h3><p>Validate registration and cross-domain attribution</p></article><span>→</span><article><small>ACTIVATION</small><h3>Existing CRM</h3><p>Confirm platform and status integrations first</p></article></div><div class="callout"><strong>Example lifecycle:</strong> Captain code requested → code delivered → registration completed → team creation → teammate invitations → team registration complete → fundraising support. Review existing journeys, deduplicate records and use permitted communications rather than duplicating automations.</div></section>
 <section class="measure" id="measurement"><div class="wrap"><div class="section-label">TEST, MEASURE, OPTIMISE</div><h2>Measure what matters.</h2><div class="measure-grid"><div><h3>Follow-up experiment: creative positioning</h3><p>I’d randomly show each visitor one of three messages about adventure, impact or community. I’d keep the offer, sign-up button and booking journey the same, using past conversion rates to plan how many visitors we’d need and how long to run the test.</p><p><strong>Hypothesis:</strong> different motivations will produce different rates of completed registrations. Rank primarily by conversion and cost, not engagement alone.</p></div><div><h3>Success measures</h3><ul><li><strong>Primary:</strong> 500 additional completed registrations, with incremental lift measured separately, and cost per incremental registration.</li><li><strong>Funnel:</strong> landing-to-lead, lead-to-captain, team completion and average team size.</li><li><strong>Commercial:</strong> ticket revenue, net contribution and fundraising achieved.</li><li><strong>Guardrails:</strong> capacity, consent, accessibility and participant experience.</li></ul></div></div><div class="callout"><strong>Before scaling:</strong> Confirm safe event capacity, baseline conversion, attribution accuracy and available budget with the team. Use a holdout or comparable baseline where feasible to estimate incremental registrations. No hypothetical budget or forecast is presented as actual performance.</div></div></section>
 <section class="wrap" id="delivery" aria-labelledby="delivery-title">
