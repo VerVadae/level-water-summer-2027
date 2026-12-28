@@ -4,11 +4,11 @@
 </style>
 <header><small>AIDAN McGILLAN &nbsp; / &nbsp; LEVEL WATER &nbsp; / &nbsp; SUMMER 2027</small><h1>Where could the next<br>500 come from?</h1>Shepperton is my worked example. The application brief starts with 500 swimmers and asks us to get to 1,000. <a href="https://vervadae.github.io/level-water-summer-2027/#economics">See the campaign ↗</a></header>
 <section><small>01 &nbsp; / &nbsp; RECRUITMENT</small><h2>Room for a couple more?</h2>
-<p>In <a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">2022</a>, 500 swimmers came along in 80 squads. That’s 6.25 swimmers per squad. Under the <a href="https://wsr.levelwater.org/shepperton-2027/">2027 rules</a>, each captain can bring up to seven friends.</p>
-<div class="grid"><label>Joining those 80 squads &nbsp; <output id="count"></output><input id="fill" type="range" min="0" max="140" value="140"></label>
-<label>Average swimmers per new squad<select id="size"><option>2</option><option>4</option><option value="6.25">6.25 · 2022 average</option><option value="8" selected>8 · full squad</option></select></label></div>
+<p>In <a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">2022</a>, 500 swimmers came along in 80 squads. That’s 6.25 swimmers per squad. I’ve modelled two to eight places per team, subject to confirmation.</p>
+<div class="grid"><label>Joining those 80 squads &nbsp; <output id="count"></output><input id="fill" type="range" min="0" max="140" value="60"></label>
+<label>Average swimmers per new squad<select id="size"><option>2</option><option>4</option><option value="6.25" selected>6.25 · 2022 average</option><option value="8">8 · full squad</option></select></label></div>
 <div id="bar" aria-hidden="true"><i></i><b id="more"></b></div><div id="legend"></div><div aria-live="polite" class="result" id="answer"></div>
-<p>I’d check the actual team count, which captains want more swimmers and whether the lake can safely take 1,000. Each new squad includes its captain.</p></section>
+<p>I’d check the actual team count, which captains want more swimmers and whether the lake can safely take 1,000. Each new squad includes its captain. My starting mix gives 60 extra swimmers in existing squads and 440 across 71 new ones. The 45-captain minimum assumes all teams fill eight places.</p></section>
 <section><small>02 &nbsp; / &nbsp; FUNDRAISING</small><h2>What did swimmers raise?</h2>
 <div class="scroll"><table><thead><tr><th>Review</th><th>Swimmers</th><th>Raised</th><th>Per swimmer</th></tr></thead>
 <tbody><tr><td><a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">2022</a></td><td>500</td><td>Over £120,000</td><td>Over £240</td></tr><tr><td><a href="https://www.levelwater.org/stories/shepperton-2024-review">2024</a></td><td>500</td><td>Over £135,000</td><td>Over £270</td></tr><tr><td><a href="https://www.levelwater.org/stories/shepperton-wsr-2026">2026</a></td><td>Unknown</td><td>Over £90,000*</td><td>Unknown</td></tr></tbody></table></div>
@@ -17,8 +17,8 @@
 <h2>What difference would a tenner make?</h2>
 <label>Average across all 500 extra swimmers &nbsp; <output id="avg"></output><input type="range" min="0" max="300" step="10" value="150" id="amount"></label>
 <p id="gross" class="result" aria-live="polite"></p>
-The £150 starting point is the event aim. Every extra £10 on average adds £5,000 if all 500 places fill. Include zeroes in the average. This illustration excludes Gift Aid, entry fees and costs.</section>
-<details open><summary>03 &nbsp; / &nbsp; What do the group accounts tell us?</summary>
+£150 is an illustrative average. Confirm the event target separately. Every extra £10 on average adds £5,000 if all 500 places fill. Include zeroes in the average. This illustration excludes Gift Aid, entry fees and costs.</section>
+<details><summary>03 &nbsp; / &nbsp; What do the group accounts tell us?</summary>
 <div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -63,8 +63,8 @@ The £150 starting point is the event aim. Every extra £10 on average adds £5,
 </table></div>
 <p>Marketing expense rose by £10,389. The accounts list fundraising costs separately. These lines cover the group and some sit inside total expenditure. I’d ask for Shepperton’s actual costs and bookings by channel before putting a figure on the budget.</p>
 <a href="https://find-and-update.company-information.service.gov.uk/company/08091814/filing-history/MzUyOTM5MDQwM2FkaXF6a2N4/document?format=pdf&download=0">Group accounts · year to September 2025 ↗</a></details>
-<details><summary>What I’d test first</summary><p>Randomly split eligible returning captains who want teammates into two groups. Give one group the usual support and the other an invitation with their open places filled in. Compare confirmed new teammates per captain over the same period, including captains who recruit nobody. Track first donations separately.</p></details>
-<section><small>04 &nbsp; / &nbsp; THE WORKING</small><h2>Curious how I got there?</h2><p>I’ve put the sources, calculations and checks together in a Python notebook. Open it in Google Colab and choose <b>Run all</b> to recreate the tables and charts.</p><a style="display:inline-block;padding:12px 18px;background:#103e43;color:#ffe64a;border-radius:28px;font-weight:bold" href="Shepperton-Evidence.ipynb" download>Download the notebook ↓</a></section><footer>Independent application exercise · Public figures checked December 2026</footer>
+<details><summary>One directional pilot</summary><p>Randomly split eligible returning captains who want teammates into two groups. Give one group the usual support and the other an invitation with their open places filled in. Compare confirmed new teammates per captain over 14 days, including captains who recruit nobody. Report uncertainty and ask for feedback before extending the pilot.</p></details>
+<section><small>04 &nbsp; / &nbsp; THE WORKING</small><h2>Curious how I got there?</h2><p>I’ve put the sources, calculations and checks together in a Python notebook. Open it in Google Colab and choose <b>Run all</b> to recreate the tables and charts.</p><a style="display:inline-block;padding:12px 18px;background:#103e43;color:#ffe64a;border-radius:28px;font-weight:bold" href="Shepperton-Evidence.ipynb" download>Download the notebook ↓</a></section><footer>Independent application exercise · Planning scenarios · December 2026</footer>
 <script>
 const get=id=>document.getElementById(id),gbp=n=>'£'+n.toLocaleString('en-GB');
 function refresh(){
