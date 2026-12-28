@@ -518,10 +518,10 @@ body:has(#jMail[open]){overflow:hidden}
 <p>Once both sides opt in, I’d introduce them. If they book, the reminders stop. If the match doesn’t work, we can try again.</p></div>
 <details class="deep" id="cap-cost"><summary>What might the caps cost? Open the calculator</summary><div class="cap-challenge">
 <h3>And then, inevitably, I went back to the numbers.</h3>
-<p>Budgeting for 80 caps at £7.50 each is a £600 illustration. The 20 extra swimmers and £150 average are editable assumptions. Try taking the extra swimmers down to zero.</p></div>
+<p>Budgeting for 80 caps at £7.50 each is a £600 illustration. If the cap brings in 20 extra swimmers and each meets the £200 fundraising target, that’s £4,000 in gross donations. Both the extra sign-ups and the amount raised could vary. Try taking the extra swimmers down to zero.</p></div>
 <div class="cap-model">
 <div><div class="section-label">TRY THE NUMBERS · ILLUSTRATIVE ONLY</div>
-<label for="cm0">Caps budgeted <b></b></label><input id="cm0" type="range" min="1" max="300" step="1" value="80"><label for="cm1">Cost per cap <b></b></label><input id="cm1" type="range" min="0.5" max="20" step="0.5" value="7.5"><label for="cm2">Extra swimmers <b></b></label><input id="cm2" type="range" min="0" max="500" step="1" value="20"><label for="cm3">Raised per swimmer <b></b></label><input id="cm3" type="range" min="0" max="500" step="5" value="150">
+<label for="cm0">Caps budgeted <b></b></label><input id="cm0" type="range" min="1" max="300" step="1" value="80"><label for="cm1">Cost per cap <b></b></label><input id="cm1" type="range" min="0.5" max="20" step="0.5" value="7.5"><label for="cm2">Extra swimmers <b></b></label><input id="cm2" type="range" min="0" max="500" step="1" value="20"><label for="cm3">Raised per swimmer <b></b></label><input id="cm3" type="range" min="0" max="500" step="5" value="200">
 </div><div class="cap-results" aria-live="polite"><div>Cap production <strong></strong></div><div>Extra gross fundraising <strong></strong></div><div>Gross fundraising per £1 spent on caps <strong></strong></div><div>Cap cost per extra swimmer <strong></strong></div></div></div>
 <p class="cap-note">The cap price is an assumption pending supplier quotes. Only count swimmers who wouldn’t otherwise have joined. These gross figures exclude delivery and event costs. They can’t tell us how much would reach lessons.</p>
 <div class="cap-challenge">
@@ -555,7 +555,7 @@ body:has(#jMail[open]){overflow:hidden}
 <div><a href="https://www.levelwater.org/stories/shepperton-wsr-2026">2026 review ↗</a><span>Over £90,000 while donations were still arriving</span><b>Interim total only</b></div>
 </div>
 <p>A handful of exceptional teams could lift the average. I’d ask for the median, the share raising nothing and the time to first donation.</p><details><summary>What could another 500 swimmers raise?</summary>
-<p>If the 500 average £150 each, that’s <strong>£75,000</strong>. And if each of them got one more friend to chip in a tenner? That’s another <strong>£5,000</strong>.</p>
+<p>If all 500 extra swimmers meet the <a href="https://www.levelwater.org/24hr-faqs">£200 relay fundraising target</a>, that’s <strong>£100,000 in gross donations</strong>. Actual fundraising will vary. And if each of them got one more friend to chip in a tenner? That’s another <strong>£5,000</strong>.</p>
 <p>What caught my eye on <a href="https://www.justgiving.com/campaign/shepp2026">JustGiving</a> was that one squad raised <strong>£12,317.45</strong>. That’s roughly 15% of the £80,589.38 showing on the page for Shepperton in 2026, before Gift Aid.</p>
 <p>Now I’d love to know what that squad did. But I’m just as curious about the swimmer who set up their page a week ago and is still sitting at £0. Would it help to give them a few words to go with the link when they pop it in the family group chat?</p></details>
 <details id="accounts"><summary>What can the accounts tell us about marketing spend?</summary>
@@ -630,7 +630,7 @@ Use a unique link and code for each partner. Track confirmed captains, swimmers 
 <label>Registered<input name="count" type="number" min="1" max="8" value="5" required></label>
 <label>Team goal<input name="places" type="number" min="2" max="8" value="8" required></label>
 <label>Raised (£)<input name="raised" type="number" min="0" max="999999" value="675" required></label>
-<label>Target (£)<input name="target" type="number" min="1" max="999999" value="1200" required></label>
+<label>Full squad target (£)<input name="target" type="number" min="1" max="999999" value="1600" required></label>
 </div>
 <label><input name="page" type="checkbox" checked> Fundraising page live</label>
 <label><input name="closed" type="checkbox"> Recruitment closed</label>
@@ -698,19 +698,19 @@ Use a unique link and code for each partner. Track confirmed captains, swimmers 
 <label for="swimmers">Squad size, including you <b id="people">4</b></label>
 <input id="swimmers" type="range" min="2" max="8" step="1" value="4">
 <div class="squad-ends" aria-hidden="true"><span>2 swimmers</span><span>8 swimmers</span></div>
-<label for="amount">Raised per swimmer <b id="each">£150</b></label>
-<input id="amount" type="range" min="15" max="300" step="15" value="150">
+<label for="amount">Raised per swimmer <b id="each">£200</b></label>
+<input id="amount" type="range" min="15" max="300" step="5" value="200">
 <div class="squad-ends" aria-hidden="true"><span>£15</span><span>£300</span></div>
 </div></div>
 <div class="squad-result">
 <div role="status" aria-live="polite" aria-atomic="true">
-<p id="squad-total">4 swimmers raising £150 each could raise £600 together.</p>
-<strong id="lessons">40</strong><h3>one-to-one swimming lessons</h3>
-<p id="extra" class="squad-extra">One more swimmer raising £150 could help fund 10 more lessons.</p>
+<p id="squad-total">4 swimmers raising £200 each could raise £800 together.</p>
+<strong id="lessons">53</strong><h3>one-to-one swimming lessons</h3>
+<p id="extra" class="squad-extra">One more swimmer raising £200 could help fund 13 more lessons.</p>
 </div>
 <a href="#email">Gather your squad · See the captain email ↗</a>
 </div></div>
-<p class="fine">Illustrative estimate using <a href="https://www.levelwater.org/fundraiser-hub">Level Water’s £15 cost per lesson</a>. The two-to-eight range and £150 starting value are examples. No donations are taken.</p></section>
+<p class="fine">Illustrative estimate using <a href="https://www.levelwater.org/fundraiser-hub">Level Water’s £15 cost per lesson</a>. The calculator starts at the £200 relay fundraising target per swimmer. Actual donations will vary. The squad sizes are examples. No donations are taken.</p></section>
 <section class="wrap relay-proof" aria-label="Shepperton 2026 stories and fundraising">
 <div id="swimmer-stories">
 <div class="section-label">SHEPPERTON 2026</div>
@@ -762,7 +762,7 @@ Use a unique link and code for each partner. Track confirmed captains, swimmers 
 <p>I’ve used Shepperton as a worked example. The challenge to go from 500 to 1,000 swimmers comes from the application brief. The <a href="evidence.html" target="_blank" rel="noopener">dashboard</a> shows how I’ve used the figures below.</p>
 <details><summary>The relay and the captain offer</summary><ul>
 <li><a href="https://www.levelwater.org/24hr">Wild Swim Relays</a> · How the 24-hour relay works.</li>
-<li><a href="https://www.levelwater.org/24hr-faqs">Relay FAQs</a> · Matching is available on request. The general guidance lists £200 per ticket and £150 for lido swims. I’ve used £150 as an illustrative average only. I’d confirm the Shepperton figure and team limits before launch.</li>
+<li><a href="https://www.levelwater.org/24hr-faqs">Relay FAQs</a> · Matching is available on request. Level Water asks swimmers to raise £200 per ticket for relays and £150 for lido swims. Shepperton is a lake, so I’ve used the £200 fundraising target. Entry fees are separate. I’d confirm the 2027 ticket details and team limits before launch.</li>
 <li><a href="https://www.levelwater.org/shepperton-event-info-27">2027 swimmer information</a> · Compulsory event hat, registration and transfers. <a href="https://www.levelwater.org/volunteer">Volunteer calendar</a> · 19–20 June.</li><li><a href="https://www.levelwater.org/fundraiser-hub">Fundraiser Hub</a> · The support already available to swimmers. I’d build on this when helping someone get their first donation.</li></ul></details>
 <details><summary>Past swims and fundraising</summary><ul>
 <li><a href="https://www.levelwater.org/stories/tl0tes126mnm94870mbf2ixxvo7shz">Shepperton 2022</a> · 500 swimmers across 80 teams raised over £120,000. That’s where the 6.25 swimmers per squad in my calculator comes from.</li>
@@ -819,7 +819,7 @@ code:['Your squad starts here','Name it. Claim it. Rally your crew.','Hi Aidan, 
 resume:['Still choosing a team name?','You got the squad together. Let them help with the name.','Give everyone a chance to pitch their best team name and put it to a vote.</p><p>Our nomination? <strong>A Stroke of Genius.</strong>','Ready to make it official?','Complete my registration','kit'],
 share:['Who’s on your midnight shift?','The first name on the team sheet is yours.','Hi Aidan, welcome to the Dawn Dippers! Your team is ready for company.','Your team page is ready. Check the squad name and see where new swimmers can confirm their own places.','View my squad page','invite'],
 room:['Room for one more?','Meet a swimmer looking for a team.','Hi Aidan, you said you’d like a few more Dawn Dippers. If the group chat has gone quiet, we can help.','Tell us how many places you want to fill and which shifts are open. We’ll suggest a swimmer who fits and only introduce you if you both agree. If your team is ready, mark it complete.','Explore squad matching','find-your-squad'],
-fund:['Your squad is ready. What could you raise?','Your finish line could be their first splash.','Hi Aidan, the Dawn Dippers are ready for the lake. Now pick a fundraising goal together.','Four swimmers raising £150 each could help fund 40 one-to-one lessons for disabled children, at £15 a lesson. Try your own numbers before you share your goal.','Try our squad calculator','impact'],
+fund:['Your squad is ready. What could you raise?','Your finish line could be their first splash.','Hi Aidan, the Dawn Dippers are ready for the lake. Now pick a fundraising goal together.','Four swimmers hitting their £200 fundraising targets could help fund 53 one-to-one lessons for disabled children, at £15 a lesson. Try your own numbers before you share your goal.','Try our squad calculator','impact'],
 invite:['Personalised squad invitation','Fancy a swim, Sam?','I’ve signed up for the 24-hour relay at Shepperton. We’ll take turns, so you don’t have to swim all day! I’m claiming sunrise unless you beat me to it.','Want to join the Dawn Dippers? Here’s our team link. You can check the details before you decide.','Join Aidan’s squad','squad'],
 finish:['Still up for a swim with Aidan?','Your next shift could be at the lake.','Hi Sam, you started joining the Dawn Dippers. If you’re still keen, use the link below to pick up your entry.','Check the squad name and available places, then confirm your entry. We’ll email you when you’re in.','Continue my entry','joined'],
 welcome:['You’re in the Dawn Dippers!','Welcome to the squad, Sam.','Your place in the Shepperton relay is confirmed. Aidan can now see your name on the team list.','Keep this confirmation for your records. If your plans change, contact the event team using your booking details.','Review my booking status','joined'],
@@ -921,7 +921,7 @@ function teamMail(report){
  ['Post-event · recruitment off','Look what you made possible, '+captain,'The last shift is over.','Thank you for bringing '+squad+' to the lake. From the first splash to the final handover, you were part of something worth sharing.','Meet the children and teachers','relay-impact']:
  !live?['Activate fundraising','One link for the whole squad','Give your swim a goal.','Set up your team page and tell friends why you’re swimming. Your team can share one link from the first donation to the last.','Explore your fundraising goal','impact']:
  raised>=target?['Celebrate · suppress reminders',squad+' reached the target!','You did it, '+captain+'!','You set a goal of '+cash(target)+' and your squad delivered. Take a moment to thank everyone who helped.','See what your swim supports','relay-impact']:
- !closed?['Recruit · places available',squad+' has room for '+open+' more','Who’s taking sunrise?','You’ve got '+n+' swimmers signed up. If each new teammate raises £150, filling the remaining '+(open===1?'place':'places')+' could help fund another '+open*10+' lessons.','View my squad page','message-invite']:
+ !closed?['Recruit · places available',squad+' has room for '+open+' more','Who’s taking sunrise?','You’ve got '+n+' swimmers signed up. If each new teammate reaches the £200 fundraising target, filling the remaining '+(open===1?'place':'places')+' could help fund another '+Math.floor(open*200/15)+' lessons.','View my squad page','message-invite']:
  ['Fundraise · recruitment off',squad+' is ready for the lake','The crew’s all here.','You’re '+cash(target-raised)+' away from your goal. Share the story behind your swim with the people cheering you on.','Explore your impact','impact'];
  by('Rule').textContent='Selected message · '+rule;
  const bar=Math.min(pct,100);
@@ -991,7 +991,7 @@ function decorate(id){
 
  share:'Your team page is ready',
  room:'Tell us which shifts need covering',
- fund:'4 swimmers   ×   £150   =   40 possible lessons',
+ fund:'4 swimmers   ×   £200   =   £800 · 53 possible lessons',
  finish:'Entry started   →   Confirm your place',
  welcome:'Booking confirmed   ✓',
  profile:'Pace   /   Shift   /   Snack of choice',
@@ -1132,14 +1132,15 @@ inputs.forEach(i=>i.oninput=update);update();
   function updateSquad() {
     const count = Number(get('swimmers').value);
     const amount = Number(get('amount').value);
-    const added = amount / 15;
+    const wholeLessons = n => Math.floor(n * amount / 15);
+    const added = count < 8 ? wholeLessons(count + 1) - wholeLessons(count) : wholeLessons(8) - wholeLessons(7);
     const more = added === 1 ? 'one more lesson' : added + ' more lessons';
     get('people').textContent = count;
     get('each').textContent = pounds(amount);
     get('swimmers').setAttribute('aria-valuetext', count + ' swimmers');
     get('amount').setAttribute('aria-valuetext', pounds(amount) + ' per swimmer');
     get('squad-total').textContent = count + ' swimmers raising ' + pounds(amount) + ' each could raise ' + pounds(count * amount) + ' together.';
-    get('lessons').textContent = count * added;
+    get('lessons').textContent = wholeLessons(count);
     get('extra').textContent = count < 8
       ? 'One more swimmer raising ' + pounds(amount) + ' could help fund ' + more + '.'
       : 'Your squad is full! Together, you could fund ' + more + ' than a squad of seven.';
