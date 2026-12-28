@@ -15,9 +15,9 @@
 <p>*Donations were still coming in. These are lower bounds, so we can’t calculate exact growth between events.</p>
 <p>One squad raised £12,317.45 against the £80,589.38 showing on <a href="https://www.justgiving.com/campaign/shepp2026">JustGiving</a>. That’s about <strong>15.3%</strong> before Gift Aid. I’d check how many swimmers raised their first pound and what the middle swimmer raised. The event review and platform cover the same relay, so I’d keep their totals separate.</p>
 <h2>What difference would a tenner make?</h2>
-<label>Average across all 500 extra swimmers &nbsp; <output id="avg"></output><input type="range" min="0" max="300" step="10" value="150" id="amount"></label>
+<label>Average across all 500 extra swimmers &nbsp; <output id="avg"></output><input type="range" min="0" max="300" step="10" value="200" id="amount"></label>
 <p id="gross" class="result" aria-live="polite"></p>
-£150 is an illustrative average. Confirm the event target separately. Every extra £10 on average adds £5,000 if all 500 places fill. Include zeroes in the average. This illustration excludes Gift Aid, entry fees and costs.</section>
+The <a href='https://www.levelwater.org/24hr-faqs'>relay fundraising target</a> is £200 per ticket. If all 500 swimmers reach it, that’s £100,000 in gross donations. Actual amounts will vary. Every extra £10 on average adds £5,000 if all 500 places fill. Include zeroes in the average. This illustration excludes Gift Aid, entry fees and costs.</section>
 <details><summary>03 &nbsp; / &nbsp; What do the group accounts tell us?</summary>
 <div class="scroll"><table class="dataframe">
   <thead>
@@ -72,7 +72,7 @@ const fill=+get('fill').value,size=+get('size').value,avg=+get('amount').value,g
 get('count').textContent=fill;get('more').style.width=fill/10+'%';
 get('legend').textContent='500 starting swimmers  ·  '+fill+' joining existing squads  ·  '+gap+' in new squads';
 get('answer').textContent='We’d need '+Math.ceil(gap/size)+' new captains to bring in '+gap+' swimmers.';
-get('avg').textContent=gbp(avg);get('gross').textContent='500 × '+gbp(avg)+' = '+gbp(500*avg)+' in gross donations';
+get('avg').textContent=gbp(avg);get('gross').textContent='500 × '+gbp(avg)+' = '+gbp(500*avg)+(avg===200?' at target':' in this scenario');
 }
 document.addEventListener('input',refresh);document.addEventListener('change',refresh);refresh();
 </script></html>
